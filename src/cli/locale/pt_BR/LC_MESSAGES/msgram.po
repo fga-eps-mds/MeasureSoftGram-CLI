@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:17-0300\n"
+"POT-Creation-Date: 2026-11-29 22:29-0300\n"
 "PO-Revision-Date: 2026-11-22 03:37-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -58,12 +58,8 @@ msgstr "> Erro: Medidas inesperadas de should_process_metrics"
 
 #: src/cli/aggregate_metrics.py:148
 #, python-brace-format
-msgid ""
-"> Error: No metrics where found in the .msgram files from the type: "
-"{input_format}"
-msgstr ""
-"> Erro: Nenhuma métrica encontrada nos arquivos .msgram do tipo: "
-"{input_format}"
+msgid "> Error: No metrics where found in the .msgram files from the type: {input_format}"
+msgstr "> Erro: Nenhuma métrica encontrada nos arquivos .msgram do tipo: {input_format}"
 
 #: src/cli/argparse_i18n.py:6 src/cli/utils.py:205
 msgid "usage: "
@@ -168,9 +164,7 @@ msgstr "subcomando desconhecido %(parser_name)r (opções: %(choices)s)"
 
 #: src/cli/parsers.py:25 src/cli/parsers.py:190
 msgid "Path to the directory with the model configuration file (msgram.json)."
-msgstr ""
-"Caminho para o diretório com o arquivo de configuração do modelo "
-"(msgram.json)."
+msgstr "Caminho para o diretório com o arquivo de configuração do modelo (msgram.json)."
 
 #: src/cli/parsers.py:50
 #, python-brace-format
@@ -199,14 +193,8 @@ msgid "Show or change the language of msgram messages"
 msgstr "Mostra ou altera o idioma das mensagens do msgram"
 
 #: src/cli/parsers.py:86
-msgid ""
-"Saves the language for every msgram command, so you do not need to set it"
-" on each run. The MSGRAM_LANG variable still takes precedence for a "
-"single run."
-msgstr ""
-"Grava o idioma para todos os comandos do msgram, sem precisar informá-lo "
-"a cada execução. A variável MSGRAM_LANG continua valendo por cima, para "
-"uma única execução."
+msgid "Saves the language for every msgram command, so you do not need to set it on each run. The MSGRAM_LANG variable still takes precedence for a single run."
+msgstr "Grava o idioma para todos os comandos do msgram, sem precisar informá-lo a cada execução. A variável MSGRAM_LANG continua valendo por cima, para uma única execução."
 
 #: src/cli/parsers.py:96
 #, python-brace-format
@@ -218,26 +206,16 @@ msgid "Forget the saved language and follow the system locale again"
 msgstr "Esquece o idioma gravado e volta a seguir o idioma do sistema"
 
 #: src/cli/parsers.py:111
-msgid ""
-"Create a init file `.measuresoftgram` with your default organization, "
-"product and repositories"
-msgstr ""
-"Cria o arquivo de configuração inicial com organização, produto e "
-"repositórios padrão"
+msgid "Create a init file `.measuresoftgram` with your default organization, product and repositories"
+msgstr "Cria o arquivo de configuração inicial com organização, produto e repositórios padrão"
 
 #: src/cli/parsers.py:129
-msgid ""
-"Run an end-to-end pipeline (init, extract, calculate) on an embedded "
-"sample dataset."
-msgstr ""
-"Executa um pipeline completo (init, extract, calculate) em um conjunto de"
-" dados de exemplo embutido."
+msgid "Run an end-to-end pipeline (init, extract, calculate) on an embedded sample dataset."
+msgstr "Executa um pipeline completo (init, extract, calculate) em um conjunto de dados de exemplo embutido."
 
 #: src/cli/parsers.py:139
 msgid "Path to the working directory where the demo results are written."
-msgstr ""
-"Caminho para o diretório de trabalho onde os resultados da demonstração "
-"serão gravados."
+msgstr "Caminho para o diretório de trabalho onde os resultados da demonstração serão gravados."
 
 #: src/cli/parsers.py:149
 #, python-brace-format
@@ -257,12 +235,8 @@ msgid "Define the model weights by pairwise comparison (AHP)."
 msgstr "Define os pesos do modelo por comparação par a par (AHP)."
 
 #: src/cli/parsers.py:199
-msgid ""
-"Redefine only one group, e.g. characteristics or "
-"reliability/subcharacteristics."
-msgstr ""
-"Redefine apenas um grupo, ex.: characteristics ou "
-"reliability/subcharacteristics."
+msgid "Redefine only one group, e.g. characteristics or reliability/subcharacteristics."
+msgstr "Redefine apenas um grupo, ex.: characteristics ou reliability/subcharacteristics."
 
 #: src/cli/parsers.py:206
 msgid "Extract supported metrics"
@@ -277,60 +251,32 @@ msgid "Path to the extracted directory"
 msgstr "Caminho para o diretório de métricas extraídas"
 
 #: src/cli/parsers.py:230
-msgid ""
-"Selected label name to be considered in the Story Issues extraction. "
-"Format \"XX YY\", including quotation marks. Default, not case sensitive:"
-" \"US\", \"User Story\" or \"User Stories\"."
-msgstr ""
-"Nome do rótulo selecionado para extração de Story Issues. Formato \"XX "
-"YY\", incluindo aspas. Padrão (sem distinção de maiúsculas): \"US\", "
-"\"User Story\" ou \"User Stories\"."
+msgid "Selected label name to be considered in the Story Issues extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"US\", \"User Story\" or \"User Stories\"."
+msgstr "Nome do rótulo selecionado para extração de Story Issues. Formato \"XX YY\", incluindo aspas. Padrão (sem distinção de maiúsculas): \"US\", \"User Story\" ou \"User Stories\"."
 
 #: src/cli/parsers.py:241
-msgid ""
-"Selected workflow name to be considered in the CI Feedback Time "
-"extraction. Format \"XX YY\", including quotation marks. Default, not "
-"case sensitive: \"build\"."
-msgstr ""
-"Nome do workflow selecionado para extração do CI Feedback Time. Formato "
-"\"XX YY\", incluindo aspas. Padrão (sem distinção de maiúsculas): "
-"\"build\"."
+msgid "Selected workflow name to be considered in the CI Feedback Time extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"build\"."
+msgstr "Nome do workflow selecionado para extração do CI Feedback Time. Formato \"XX YY\", incluindo aspas. Padrão (sem distinção de maiúsculas): \"build\"."
 
 #: src/cli/parsers.py:252
-msgid ""
-"Filter range of dates considered on extraction, with format \"dd/mm/yyyy-"
-"dd/mm/yyyy\", including quotation marks."
-msgstr ""
-"Intervalo de datas considerado na extração, no formato \"dd/mm/aaaa-"
-"dd/mm/aaaa\", incluindo aspas."
+msgid "Filter range of dates considered on extraction, with format \"dd/mm/yyyy-dd/mm/yyyy\", including quotation marks."
+msgstr "Intervalo de datas considerado na extração, no formato \"dd/mm/aaaa-dd/mm/aaaa\", incluindo aspas."
 
 #: src/cli/parsers.py:261
 msgid "Path to analysis git repository"
 msgstr "Repositório Git para análise"
 
 #: src/cli/parsers.py:269
-msgid ""
-"Path to the .csv file of the first release, used for extracting "
-"performance efficiency data"
-msgstr ""
-"Caminho para o arquivo .csv da primeira release, usado na extração de "
-"eficiência de desempenho"
+msgid "Path to the .csv file of the first release, used for extracting performance efficiency data"
+msgstr "Caminho para o arquivo .csv da primeira release, usado na extração de eficiência de desempenho"
 
 #: src/cli/parsers.py:278
-msgid ""
-"Path to the .csv file of the second release, used for extracting "
-"performance efficiency data"
-msgstr ""
-"Caminho para o arquivo .csv da segunda release, usado na extração de "
-"eficiência de desempenho"
+msgid "Path to the .csv file of the second release, used for extracting performance efficiency data"
+msgstr "Caminho para o arquivo .csv da segunda release, usado na extração de eficiência de desempenho"
 
 #: src/cli/parsers.py:287
-msgid ""
-"Name of the repository associated with the extracted performance "
-"efficiency data"
-msgstr ""
-"Nome do repositório associado aos dados de eficiência de desempenho "
-"extraídos"
+msgid "Name of the repository associated with the extracted performance efficiency data"
+msgstr "Nome do repositório associado aos dados de eficiência de desempenho extraídos"
 
 #: src/cli/parsers.py:296
 msgid "Calculates all entities"
@@ -342,56 +288,28 @@ msgid "The format of the output (export) values are: {formats}"
 msgstr "O formato de saída (exportação) dos valores é: {formats}"
 
 #: src/cli/parsers.py:332
-msgid ""
-"Calculates the Frobenius norm of the difference between tensors RP and "
-"RD, which means the quantitative perception of the discrepancy between "
-"the planned and developed quality requirements in a release."
-msgstr ""
-"Calcula a norma de Frobenius da diferença entre os tensores RP e RD, "
-"representando a percepção quantitativa da discrepância entre os "
-"requisitos de qualidade planejados e desenvolvidos em uma release."
+msgid "Calculates the Frobenius norm of the difference between tensors RP and RD, which means the quantitative perception of the discrepancy between the planned and developed quality requirements in a release."
+msgstr "Calcula a norma de Frobenius da diferença entre os tensores RP e RD, representando a percepção quantitativa da discrepância entre os requisitos de qualidade planejados e desenvolvidos em uma release."
 
 #: src/cli/parsers.py:344
-msgid ""
-"path to the .json file with the planned/wished values for the quality "
-"characteristics of a release. quality requirements goals for a release."
-msgstr ""
-"Caminho para o arquivo .json com os valores planejados/desejados para as "
-"características de qualidade de uma release."
+msgid "path to the .json file with the planned/wished values for the quality characteristics of a release. quality requirements goals for a release."
+msgstr "Caminho para o arquivo .json com os valores planejados/desejados para as características de qualidade de uma release."
 
 #: src/cli/parsers.py:355
-msgid ""
-"path to the .json file with the model-calculated values for a release's "
-"quality characteristics observed/developed."
-msgstr ""
-"Caminho para o arquivo .json com os valores calculados pelo modelo para "
-"as características de qualidade observadas/desenvolvidas de uma release."
+msgid "path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
+msgstr "Caminho para o arquivo .json com os valores calculados pelo modelo para as características de qualidade observadas/desenvolvidas de uma release."
 
 #: src/cli/parsers.py:368
-msgid ""
-"Calculates and interprets the difference between the planned and "
-"developed quantitative perceptions of each quality characteristic, "
-"represented by the RP and RD tensors."
-msgstr ""
-"Calcula e interpreta a diferença entre as percepções quantitativas "
-"planejadas e desenvolvidas de cada característica de qualidade, "
-"representadas pelos tensores RP e RD."
+msgid "Calculates and interprets the difference between the planned and developed quantitative perceptions of each quality characteristic, represented by the RP and RD tensors."
+msgstr "Calcula e interpreta a diferença entre as percepções quantitativas planejadas e desenvolvidas de cada característica de qualidade, representadas pelos tensores RP e RD."
 
 #: src/cli/parsers.py:380
-msgid ""
-"Path to the .json file with the model-calculated values for a release's "
-"quality characteristics observed/developed."
-msgstr ""
-"Caminho para o arquivo .json com os valores calculados pelo modelo para "
-"as características de qualidade observadas/desenvolvidas de uma release."
+msgid "Path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
+msgstr "Caminho para o arquivo .json com os valores calculados pelo modelo para as características de qualidade observadas/desenvolvidas de uma release."
 
 #: src/cli/parsers.py:391
-msgid ""
-"Path to the .json file with the planned/wished values for the quality "
-"characteristics of a release. Quality requirements goals for a release."
-msgstr ""
-"Caminho para o arquivo .json com os valores planejados/desejados para as "
-"características de qualidade de uma release."
+msgid "Path to the .json file with the planned/wished values for the quality characteristics of a release. Quality requirements goals for a release."
+msgstr "Caminho para o arquivo .json com os valores planejados/desejados para as características de qualidade de uma release."
 
 #: src/cli/parsers.py:401
 msgid "The format of the output (export) values is tabular"
@@ -425,12 +343,8 @@ msgstr "Falha ao decodificar o arquivo JSON: {error}\n"
 
 #: src/cli/utils.py:420
 #, python-brace-format
-msgid ""
-"Failed to decode the JSON file: The values informed in the .json file "
-"{path} must be between 0 and 1.\n"
-msgstr ""
-"Falha ao decodificar o arquivo JSON: Os valores informados no arquivo "
-".json {path} devem estar entre 0 e 1.\n"
+msgid "Failed to decode the JSON file: The values informed in the .json file {path} must be between 0 and 1.\n"
+msgstr "Falha ao decodificar o arquivo JSON: Os valores informados no arquivo .json {path} devem estar entre 0 e 1.\n"
 
 #: src/cli/commands/cmd_calculate.py:52
 #, python-brace-format
@@ -439,12 +353,8 @@ msgstr "Erro ao ler o arquivo de configuração msgram.json em {path}: {error}\n
 
 #: src/cli/commands/cmd_calculate.py:75
 #, python-brace-format
-msgid ""
-"No {source} metrics in the extracted files. These configured measures "
-"were not calculated: {measures}"
-msgstr ""
-"Nenhuma métrica de {source} nos arquivos extraídos. Estas medidas "
-"configuradas não foram calculadas: {measures}"
+msgid "No {source} metrics in the extracted files. These configured measures were not calculated: {measures}"
+msgstr "Nenhuma métrica de {source} nos arquivos extraídos. Estas medidas configuradas não foram calculadas: {measures}"
 
 #: src/cli/commands/cmd_calculate.py:94
 #, python-brace-format
@@ -517,19 +427,13 @@ msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:206
 #, python-brace-format
-msgid ""
-"{file} does not record the component types (FIL, UTS, TRK). Run msgram "
-"extract again to calculate the per-file measures like the Service does."
-msgstr ""
-"{file} não registra os tipos de componente (FIL, UTS, TRK). Rode o msgram"
-" extract de novo para calcular as medidas por arquivo como o Service."
+msgid "{file} does not record the component types (FIL, UTS, TRK). Run msgram extract again to calculate the per-file measures like the Service does."
+msgstr "{file} não registra os tipos de componente (FIL, UTS, TRK). Rode o msgram extract de novo para calcular as medidas por arquivo como o Service."
 
 #: src/cli/commands/cmd_calculate.py:255
 #, python-brace-format
 msgid "WARNING: No extracted file read so no {output_format} was generated!"
-msgstr ""
-"AVISO: Nenhum arquivo extraído foi lido, então nenhum {output_format} foi"
-" gerado!"
+msgstr "AVISO: Nenhum arquivo extraído foi lido, então nenhum {output_format} foi gerado!"
 
 #: src/cli/commands/cmd_calculate.py:270 src/cli/commands/cmd_diff.py:163
 msgid "Exporting CSV..."
@@ -563,12 +467,8 @@ msgstr "Sucesso: {filename} exportado como CSV"
 
 #: src/cli/commands/cmd_demo.py:53
 #, python-brace-format
-msgid ""
-"Could not find the embedded sample dataset '{path}' with a Sonar JSON "
-"file."
-msgstr ""
-"Não foi possível encontrar o conjunto de dados de exemplo '{path}' com um"
-" arquivo JSON do Sonar."
+msgid "Could not find the embedded sample dataset '{path}' with a Sonar JSON file."
+msgstr "Não foi possível encontrar o conjunto de dados de exemplo '{path}' com um arquivo JSON do Sonar."
 
 #: src/cli/commands/cmd_demo.py:79
 msgid "Running an end-to-end pipeline on a sample dataset:"
@@ -604,23 +504,17 @@ msgstr "Demonstração concluída"
 #: src/cli/commands/cmd_demo.py:121
 #, python-brace-format
 msgid ""
-"> The end-to-end pipeline (init -> extract -> calculate) ran on the "
-"embedded sample dataset.\n"
+"> The end-to-end pipeline (init -> extract -> calculate) ran on the embedded sample dataset.\n"
 "> Config file:  {config_file}\n"
 "> Result file:  {result_file}\n"
-"> Edit the config file and re-run the demo to see the effect of your "
-"changes (delete it to go back to the default configuration).\n"
+"> Edit the config file and re-run the demo to see the effect of your changes (delete it to go back to the default configuration).\n"
 "> Inspect the result or re-run with your own data following the README."
 msgstr ""
-"> O pipeline completo (init -> extract -> calculate) foi executado no "
-"conjunto de dados de exemplo.\n"
+"> O pipeline completo (init -> extract -> calculate) foi executado no conjunto de dados de exemplo.\n"
 "> Arquivo de configuração: {config_file}\n"
 "> Arquivo de resultado:    {result_file}\n"
-"> Edite o arquivo de configuração e execute a demonstração novamente para"
-" ver o efeito das suas alterações (exclua-o para voltar à configuração "
-"padrão).\n"
-"> Inspecione o resultado ou execute novamente com seus próprios dados "
-"seguindo o README."
+"> Edite o arquivo de configuração e execute a demonstração novamente para ver o efeito das suas alterações (exclua-o para voltar à configuração padrão).\n"
+"> Inspecione o resultado ou execute novamente com seus próprios dados seguindo o README."
 
 #: src/cli/commands/cmd_diff.py:33
 #, python-brace-format
@@ -666,12 +560,8 @@ msgid "Planned and calculated files have different characteristics"
 msgstr "Os arquivos planejado e calculado têm características diferentes"
 
 #: src/cli/commands/cmd_extract.py:40
-msgid ""
-"Could not extract creation date from file. Was the file name to contain a"
-" date in the format dd-mm-yyyy-hh-mm"
-msgstr ""
-"Não foi possível extrair a data de criação do arquivo. O nome do arquivo "
-"deve conter uma data no formato dd-mm-aaaa-hh-mm"
+msgid "Could not extract creation date from file. Was the file name to contain a date in the format dd-mm-yyyy-hh-mm"
+msgstr "Não foi possível extrair a data de criação do arquivo. O nome do arquivo deve conter uma data no formato dd-mm-aaaa-hh-mm"
 
 #: src/cli/commands/cmd_extract.py:44
 #, python-brace-format
@@ -680,9 +570,7 @@ msgstr "arquivo: {filename}"
 
 #: src/cli/commands/cmd_extract.py:67
 msgid "Error: Range of dates for filter must be in format 'dd/mm/yyyy-dd/mm/yyyy'"
-msgstr ""
-"Erro: O intervalo de datas para filtro deve estar no formato 'dd/mm/aaaa-"
-"dd/mm/aaaa'"
+msgstr "Erro: O intervalo de datas para filtro deve estar no formato 'dd/mm/aaaa-dd/mm/aaaa'"
 
 #: src/cli/commands/cmd_extract.py:77 src/cli/commands/cmd_extract.py:130
 #: src/cli/commands/cmd_extract.py:234
@@ -697,9 +585,7 @@ msgstr ""
 #: src/cli/commands/cmd_extract.py:87
 #, python-brace-format
 msgid "Error: could not reach the GitHub API, no metrics were saved ({error})"
-msgstr ""
-"Erro: não foi possível acessar a API do GitHub, nenhuma métrica foi salva"
-" ({error})"
+msgstr "Erro: não foi possível acessar a API do GitHub, nenhuma métrica foi salva ({error})"
 
 #: src/cli/commands/cmd_extract.py:121
 #, python-brace-format
@@ -715,26 +601,18 @@ msgstr "Extraindo arquivos: "
 msgid ""
 "\n"
 "\n"
-"Metrics successfully extracted [{valid}/{total} files - {elapsed:0.2f} "
-"seconds]!"
+"Metrics successfully extracted [{valid}/{total} files - {elapsed:0.2f} seconds]!"
 msgstr ""
 "\n"
 "\n"
-"Métricas extraídas com sucesso [{valid}/{total} arquivos - {elapsed:0.2f}"
-" segundos]!"
+"Métricas extraídas com sucesso [{valid}/{total} arquivos - {elapsed:0.2f} segundos]!"
 
 #: src/cli/commands/cmd_extract.py:185
-msgid ""
-"Error: Some pe_ parameters for extracting the performance efficiency data"
-" are missing"
-msgstr ""
-"Erro: Alguns parâmetros pe_ para extração dos dados de eficiência de "
-"desempenho estão faltando"
+msgid "Error: Some pe_ parameters for extracting the performance efficiency data are missing"
+msgstr "Erro: Alguns parâmetros pe_ para extração dos dados de eficiência de desempenho estão faltando"
 
 #: src/cli/commands/cmd_extract.py:197
-msgid ""
-"It is necessary to pass sonar_path, github_repository or the pe_ "
-"parameters"
+msgid "It is necessary to pass sonar_path, github_repository or the pe_ parameters"
 msgstr "É necessário informar sonar_path, gh_repository ou os parâmetros pe_"
 
 #: src/cli/commands/cmd_extract.py:203
@@ -751,12 +629,8 @@ msgid "Error: gh_repository must be specified in order to use gh_ parameters"
 msgstr "Erro: gh_repository deve ser especificado para usar os parâmetros gh_"
 
 #: src/cli/commands/cmd_extract.py:253
-msgid ""
-"> Run msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o "
-"'input_origin'"
-msgstr ""
-"> Execute msgram calculate all -ep 'extracted_path' -cp 'extracted_path' "
-"-o 'input_origin'"
+msgid "> Run msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o 'input_origin'"
+msgstr "> Execute msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o 'input_origin'"
 
 #: src/cli/commands/cmd_extract.py:259 src/cli/jsonReader/jsonReader.py:59
 msgid "Reading:"
@@ -801,22 +675,16 @@ msgstr "O arquivo de configuração '{dir}/msgram.json' não foi alterado..."
 
 #: src/cli/commands/cmd_init.py:77
 msgid ""
-"> Run msgram extract -o <source of information> -dp data_path -ep "
-"extract_path,\n"
+"> Run msgram extract -o <source of information> -dp data_path -ep extract_path,\n"
 "  to extract supported metrics!"
 msgstr ""
-"> Execute msgram extract -o <fonte de informação> -dp data_path -ep "
-"extract_path,\n"
+"> Execute msgram extract -o <fonte de informação> -dp data_path -ep extract_path,\n"
 "  para extrair as métricas suportadas!"
 
 #: src/cli/commands/cmd_lang.py:37
 #, python-brace-format
-msgid ""
-"MSGRAM_LANG={value} is set in this terminal and takes precedence over the"
-" saved language. Run `unset MSGRAM_LANG` to use it."
-msgstr ""
-"MSGRAM_LANG={value} está definida neste terminal e vale mais que o idioma"
-" gravado. Rode `unset MSGRAM_LANG` para usá-lo."
+msgid "MSGRAM_LANG={value} is set in this terminal and takes precedence over the saved language. Run `unset MSGRAM_LANG` to use it."
+msgstr "MSGRAM_LANG={value} está definida neste terminal e vale mais que o idioma gravado. Rode `unset MSGRAM_LANG` para usá-lo."
 
 #: src/cli/commands/cmd_lang.py:46
 msgid "from the MSGRAM_LANG variable"
@@ -915,9 +783,7 @@ msgstr "Será usado arquivo informado pelo usuário: "
 
 #: src/cli/commands/cmd_list.py:139
 msgid "No configuration file path was given, the default path will be used."
-msgstr ""
-"Não foi informado caminho do arquivo de configuração, será usado caminho "
-"padrão."
+msgstr "Não foi informado caminho do arquivo de configuração, será usado caminho padrão."
 
 #: src/cli/commands/cmd_list.py:149
 msgid "Listing Configuration Parameters"
@@ -933,9 +799,7 @@ msgstr "Execute o comando 'msgram init' no projeto desejado para criá-lo.\n"
 
 #: src/cli/commands/cmd_list.py:155
 msgid "Or use 'msgram init --config_path <path>' to give the path to the file."
-msgstr ""
-"Ou use 'msgram init --config_path <path>' para informar o caminho até o "
-"arquivo."
+msgstr "Ou use 'msgram init --config_path <path>' para informar o caminho até o arquivo."
 
 #: src/cli/commands/cmd_list.py:172
 msgid "To set the weights by pairwise comparison, use: msgram weights"
@@ -959,22 +823,8 @@ msgstr ""
 "Cálculo de norm_diff realizado com sucesso!\n"
 
 #: src/cli/commands/cmd_norm_diff.py:83
-msgid ""
-"The norm_diff value indicates the difference between the observed quality"
-" (Rd) and the planned target (Rp). A norm_diff of 0 means that the "
-"observed quality perfectly aligns with the planned target. If norm_diff "
-"is not equal to 0, it shows a deviation from the target. In this case, "
-"you should determine whether the performance is above or below the "
-"planned quality. For a detailed analysis of these differences, use the "
-"msgram diff command.\n"
-msgstr ""
-"O valor norm_diff indica a diferença entre a qualidade observada (Rd) e a"
-" meta planejada (Rp). Um norm_diff igual a 0 significa que a qualidade "
-"observada está perfeitamente alinhada à meta planejada. Se norm_diff for "
-"diferente de 0, há um desvio em relação à meta. Nesse caso, você deve "
-"verificar se o desempenho está acima ou abaixo da qualidade planejada. "
-"Para uma análise detalhada dessas diferenças, use o comando msgram diff."
-"\n"
+msgid "The norm_diff value indicates the difference between the observed quality (Rd) and the planned target (Rp). A norm_diff of 0 means that the observed quality perfectly aligns with the planned target. If norm_diff is not equal to 0, it shows a deviation from the target. In this case, you should determine whether the performance is above or below the planned quality. For a detailed analysis of these differences, use the msgram diff command.\n"
+msgstr "O valor norm_diff indica a diferença entre a qualidade observada (Rd) e a meta planejada (Rp). Um norm_diff igual a 0 significa que a qualidade observada está perfeitamente alinhada à meta planejada. Se norm_diff for diferente de 0, há um desvio em relação à meta. Nesse caso, você deve verificar se o desempenho está acima ou abaixo da qualidade planejada. Para uma análise detalhada dessas diferenças, use o comando msgram diff.\n"
 
 #: src/cli/commands/cmd_norm_diff.py:93
 #, python-brace-format
@@ -1124,12 +974,8 @@ msgstr "Definição de pesos por comparação"
 
 #: src/cli/commands/cmd_weights.py:279
 #, python-brace-format
-msgid ""
-"{groups} groups in the model · {total} comparisons · {singles} groups "
-"with a single entity (weight 100, no questions)"
-msgstr ""
-"{groups} grupos no modelo · {total} comparações · {singles} grupos com "
-"uma entidade (peso 100, sem perguntas)"
+msgid "{groups} groups in the model · {total} comparisons · {singles} groups with a single entity (weight 100, no questions)"
+msgstr "{groups} grupos no modelo · {total} comparações · {singles} grupos com uma entidade (peso 100, sem perguntas)"
 
 #: src/cli/commands/cmd_weights.py:287
 msgid "y"
@@ -1207,45 +1053,37 @@ msgstr "Falha ao decodificar o arquivo JSON. {error}"
 msgid "Invalid Sonar JSON keys. Missing keys are: {keys}"
 msgstr "Chaves do JSON do Sonar inválidas. Chaves ausentes: {keys}"
 
-#: src/cli/jsonReader/jsonReader.py:109
+#: src/cli/jsonReader/jsonReader.py:111
 #, python-brace-format
 msgid "Invalid Sonar baseComponent keys. Missing keys are: {keys}"
 msgstr "Chaves do baseComponent do Sonar inválidas. Chaves ausentes: {keys}"
 
-#: src/cli/jsonReader/jsonReader.py:123
+#: src/cli/jsonReader/jsonReader.py:125
 #, python-brace-format
 msgid "Invalid Sonar baseComponent TRK measures. Missing keys are: {keys}"
 msgstr "Medidas TRK do baseComponent do Sonar inválidas. Chaves ausentes: {keys}"
 
-#: src/cli/jsonReader/jsonReader.py:129
+#: src/cli/jsonReader/jsonReader.py:131
 msgid "File with valid schema but no metrics data."
 msgstr "Arquivo com esquema válido, mas sem dados de métricas."
 
-#: src/cli/jsonReader/jsonReader.py:135
+#: src/cli/jsonReader/jsonReader.py:137
 msgid "Only JSON files are accepted."
 msgstr "Apenas arquivos JSON são aceitos."
 
-#: src/cli/jsonReader/jsonReader.py:140
+#: src/cli/jsonReader/jsonReader.py:142
 #, python-brace-format
 msgid "Invalid metric value in \"{key}\" component for the \"{metric}\" metric"
-msgstr ""
-"Valor de métrica inválido no componente \"{key}\" para a métrica "
-"\"{metric}\""
+msgstr "Valor de métrica inválido no componente \"{key}\" para a métrica \"{metric}\""
 
-#: src/cli/jsonReader/jsonReader.py:160
-msgid ""
-"Failed to validate Sonar JSON metrics. Please check if the file is a "
-"valid Sonar JSON"
-msgstr ""
-"Falha ao validar as métricas do JSON do Sonar. Verifique se o arquivo é "
-"um JSON válido do Sonar"
+#: src/cli/jsonReader/jsonReader.py:162
+msgid "Failed to validate Sonar JSON metrics. Please check if the file is a valid Sonar JSON"
+msgstr "Falha ao validar as métricas do JSON do Sonar. Verifique se o arquivo é um JSON válido do Sonar"
 
 #: src/cli/resources/measure.py:185
 #, python-brace-format
 msgid "Measure '{measure}' could not be calculated. Missing metrics: {metrics}"
-msgstr ""
-"Não foi possível calcular a medida '{measure}'. Métricas ausentes: "
-"{metrics}"
+msgstr "Não foi possível calcular a medida '{measure}'. Métricas ausentes: {metrics}"
 
 #: src/cli/resources/measure.py:203
 #, python-brace-format
@@ -1276,12 +1114,8 @@ msgstr "ausente"
 
 #: src/cli/resources/weights.py:64
 #, python-brace-format
-msgid ""
-"{group}: the weight of {entity} is {value} (expected a number between "
-"{min} and {max})"
-msgstr ""
-"{group}: o peso de {entity} é {value} (esperado um número entre {min} e "
-"{max})"
+msgid "{group}: the weight of {entity} is {value} (expected a number between {min} and {max})"
+msgstr "{group}: o peso de {entity} é {value} (esperado um número entre {min} e {max})"
 
 #: src/cli/resources/weights.py:80
 #, python-brace-format

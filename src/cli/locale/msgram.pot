@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:17-0300\n"
+"POT-Creation-Date: 2026-11-29 22:29-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,9 +57,7 @@ msgstr ""
 
 #: src/cli/aggregate_metrics.py:148
 #, python-brace-format
-msgid ""
-"> Error: No metrics where found in the .msgram files from the type: "
-"{input_format}"
+msgid "> Error: No metrics where found in the .msgram files from the type: {input_format}"
 msgstr ""
 
 #: src/cli/argparse_i18n.py:6 src/cli/utils.py:205
@@ -194,10 +192,7 @@ msgid "Show or change the language of msgram messages"
 msgstr ""
 
 #: src/cli/parsers.py:86
-msgid ""
-"Saves the language for every msgram command, so you do not need to set it"
-" on each run. The MSGRAM_LANG variable still takes precedence for a "
-"single run."
+msgid "Saves the language for every msgram command, so you do not need to set it on each run. The MSGRAM_LANG variable still takes precedence for a single run."
 msgstr ""
 
 #: src/cli/parsers.py:96
@@ -210,15 +205,11 @@ msgid "Forget the saved language and follow the system locale again"
 msgstr ""
 
 #: src/cli/parsers.py:111
-msgid ""
-"Create a init file `.measuresoftgram` with your default organization, "
-"product and repositories"
+msgid "Create a init file `.measuresoftgram` with your default organization, product and repositories"
 msgstr ""
 
 #: src/cli/parsers.py:129
-msgid ""
-"Run an end-to-end pipeline (init, extract, calculate) on an embedded "
-"sample dataset."
+msgid "Run an end-to-end pipeline (init, extract, calculate) on an embedded sample dataset."
 msgstr ""
 
 #: src/cli/parsers.py:139
@@ -243,9 +234,7 @@ msgid "Define the model weights by pairwise comparison (AHP)."
 msgstr ""
 
 #: src/cli/parsers.py:199
-msgid ""
-"Redefine only one group, e.g. characteristics or "
-"reliability/subcharacteristics."
+msgid "Redefine only one group, e.g. characteristics or reliability/subcharacteristics."
 msgstr ""
 
 #: src/cli/parsers.py:206
@@ -261,23 +250,15 @@ msgid "Path to the extracted directory"
 msgstr ""
 
 #: src/cli/parsers.py:230
-msgid ""
-"Selected label name to be considered in the Story Issues extraction. "
-"Format \"XX YY\", including quotation marks. Default, not case sensitive:"
-" \"US\", \"User Story\" or \"User Stories\"."
+msgid "Selected label name to be considered in the Story Issues extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"US\", \"User Story\" or \"User Stories\"."
 msgstr ""
 
 #: src/cli/parsers.py:241
-msgid ""
-"Selected workflow name to be considered in the CI Feedback Time "
-"extraction. Format \"XX YY\", including quotation marks. Default, not "
-"case sensitive: \"build\"."
+msgid "Selected workflow name to be considered in the CI Feedback Time extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"build\"."
 msgstr ""
 
 #: src/cli/parsers.py:252
-msgid ""
-"Filter range of dates considered on extraction, with format \"dd/mm/yyyy-"
-"dd/mm/yyyy\", including quotation marks."
+msgid "Filter range of dates considered on extraction, with format \"dd/mm/yyyy-dd/mm/yyyy\", including quotation marks."
 msgstr ""
 
 #: src/cli/parsers.py:261
@@ -285,21 +266,15 @@ msgid "Path to analysis git repository"
 msgstr ""
 
 #: src/cli/parsers.py:269
-msgid ""
-"Path to the .csv file of the first release, used for extracting "
-"performance efficiency data"
+msgid "Path to the .csv file of the first release, used for extracting performance efficiency data"
 msgstr ""
 
 #: src/cli/parsers.py:278
-msgid ""
-"Path to the .csv file of the second release, used for extracting "
-"performance efficiency data"
+msgid "Path to the .csv file of the second release, used for extracting performance efficiency data"
 msgstr ""
 
 #: src/cli/parsers.py:287
-msgid ""
-"Name of the repository associated with the extracted performance "
-"efficiency data"
+msgid "Name of the repository associated with the extracted performance efficiency data"
 msgstr ""
 
 #: src/cli/parsers.py:296
@@ -312,41 +287,27 @@ msgid "The format of the output (export) values are: {formats}"
 msgstr ""
 
 #: src/cli/parsers.py:332
-msgid ""
-"Calculates the Frobenius norm of the difference between tensors RP and "
-"RD, which means the quantitative perception of the discrepancy between "
-"the planned and developed quality requirements in a release."
+msgid "Calculates the Frobenius norm of the difference between tensors RP and RD, which means the quantitative perception of the discrepancy between the planned and developed quality requirements in a release."
 msgstr ""
 
 #: src/cli/parsers.py:344
-msgid ""
-"path to the .json file with the planned/wished values for the quality "
-"characteristics of a release. quality requirements goals for a release."
+msgid "path to the .json file with the planned/wished values for the quality characteristics of a release. quality requirements goals for a release."
 msgstr ""
 
 #: src/cli/parsers.py:355
-msgid ""
-"path to the .json file with the model-calculated values for a release's "
-"quality characteristics observed/developed."
+msgid "path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
 msgstr ""
 
 #: src/cli/parsers.py:368
-msgid ""
-"Calculates and interprets the difference between the planned and "
-"developed quantitative perceptions of each quality characteristic, "
-"represented by the RP and RD tensors."
+msgid "Calculates and interprets the difference between the planned and developed quantitative perceptions of each quality characteristic, represented by the RP and RD tensors."
 msgstr ""
 
 #: src/cli/parsers.py:380
-msgid ""
-"Path to the .json file with the model-calculated values for a release's "
-"quality characteristics observed/developed."
+msgid "Path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
 msgstr ""
 
 #: src/cli/parsers.py:391
-msgid ""
-"Path to the .json file with the planned/wished values for the quality "
-"characteristics of a release. Quality requirements goals for a release."
+msgid "Path to the .json file with the planned/wished values for the quality characteristics of a release. Quality requirements goals for a release."
 msgstr ""
 
 #: src/cli/parsers.py:401
@@ -381,9 +342,7 @@ msgstr ""
 
 #: src/cli/utils.py:420
 #, python-brace-format
-msgid ""
-"Failed to decode the JSON file: The values informed in the .json file "
-"{path} must be between 0 and 1.\n"
+msgid "Failed to decode the JSON file: The values informed in the .json file {path} must be between 0 and 1.\n"
 msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:52
@@ -393,9 +352,7 @@ msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:75
 #, python-brace-format
-msgid ""
-"No {source} metrics in the extracted files. These configured measures "
-"were not calculated: {measures}"
+msgid "No {source} metrics in the extracted files. These configured measures were not calculated: {measures}"
 msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:94
@@ -460,9 +417,7 @@ msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:206
 #, python-brace-format
-msgid ""
-"{file} does not record the component types (FIL, UTS, TRK). Run msgram "
-"extract again to calculate the per-file measures like the Service does."
+msgid "{file} does not record the component types (FIL, UTS, TRK). Run msgram extract again to calculate the per-file measures like the Service does."
 msgstr ""
 
 #: src/cli/commands/cmd_calculate.py:255
@@ -500,9 +455,7 @@ msgstr ""
 
 #: src/cli/commands/cmd_demo.py:53
 #, python-brace-format
-msgid ""
-"Could not find the embedded sample dataset '{path}' with a Sonar JSON "
-"file."
+msgid "Could not find the embedded sample dataset '{path}' with a Sonar JSON file."
 msgstr ""
 
 #: src/cli/commands/cmd_demo.py:79
@@ -537,12 +490,10 @@ msgstr ""
 #: src/cli/commands/cmd_demo.py:121
 #, python-brace-format
 msgid ""
-"> The end-to-end pipeline (init -> extract -> calculate) ran on the "
-"embedded sample dataset.\n"
+"> The end-to-end pipeline (init -> extract -> calculate) ran on the embedded sample dataset.\n"
 "> Config file:  {config_file}\n"
 "> Result file:  {result_file}\n"
-"> Edit the config file and re-run the demo to see the effect of your "
-"changes (delete it to go back to the default configuration).\n"
+"> Edit the config file and re-run the demo to see the effect of your changes (delete it to go back to the default configuration).\n"
 "> Inspect the result or re-run with your own data following the README."
 msgstr ""
 
@@ -586,9 +537,7 @@ msgid "Planned and calculated files have different characteristics"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:40
-msgid ""
-"Could not extract creation date from file. Was the file name to contain a"
-" date in the format dd-mm-yyyy-hh-mm"
+msgid "Could not extract creation date from file. Was the file name to contain a date in the format dd-mm-yyyy-hh-mm"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:44
@@ -627,20 +576,15 @@ msgstr ""
 msgid ""
 "\n"
 "\n"
-"Metrics successfully extracted [{valid}/{total} files - {elapsed:0.2f} "
-"seconds]!"
+"Metrics successfully extracted [{valid}/{total} files - {elapsed:0.2f} seconds]!"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:185
-msgid ""
-"Error: Some pe_ parameters for extracting the performance efficiency data"
-" are missing"
+msgid "Error: Some pe_ parameters for extracting the performance efficiency data are missing"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:197
-msgid ""
-"It is necessary to pass sonar_path, github_repository or the pe_ "
-"parameters"
+msgid "It is necessary to pass sonar_path, github_repository or the pe_ parameters"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:203
@@ -657,9 +601,7 @@ msgid "Error: gh_repository must be specified in order to use gh_ parameters"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:253
-msgid ""
-"> Run msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o "
-"'input_origin'"
+msgid "> Run msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o 'input_origin'"
 msgstr ""
 
 #: src/cli/commands/cmd_extract.py:259 src/cli/jsonReader/jsonReader.py:59
@@ -705,16 +647,13 @@ msgstr ""
 
 #: src/cli/commands/cmd_init.py:77
 msgid ""
-"> Run msgram extract -o <source of information> -dp data_path -ep "
-"extract_path,\n"
+"> Run msgram extract -o <source of information> -dp data_path -ep extract_path,\n"
 "  to extract supported metrics!"
 msgstr ""
 
 #: src/cli/commands/cmd_lang.py:37
 #, python-brace-format
-msgid ""
-"MSGRAM_LANG={value} is set in this terminal and takes precedence over the"
-" saved language. Run `unset MSGRAM_LANG` to use it."
+msgid "MSGRAM_LANG={value} is set in this terminal and takes precedence over the saved language. Run `unset MSGRAM_LANG` to use it."
 msgstr ""
 
 #: src/cli/commands/cmd_lang.py:46
@@ -852,14 +791,7 @@ msgid ""
 msgstr ""
 
 #: src/cli/commands/cmd_norm_diff.py:83
-msgid ""
-"The norm_diff value indicates the difference between the observed quality"
-" (Rd) and the planned target (Rp). A norm_diff of 0 means that the "
-"observed quality perfectly aligns with the planned target. If norm_diff "
-"is not equal to 0, it shows a deviation from the target. In this case, "
-"you should determine whether the performance is above or below the "
-"planned quality. For a detailed analysis of these differences, use the "
-"msgram diff command.\n"
+msgid "The norm_diff value indicates the difference between the observed quality (Rd) and the planned target (Rp). A norm_diff of 0 means that the observed quality perfectly aligns with the planned target. If norm_diff is not equal to 0, it shows a deviation from the target. In this case, you should determine whether the performance is above or below the planned quality. For a detailed analysis of these differences, use the msgram diff command.\n"
 msgstr ""
 
 #: src/cli/commands/cmd_norm_diff.py:93
@@ -1010,9 +942,7 @@ msgstr ""
 
 #: src/cli/commands/cmd_weights.py:279
 #, python-brace-format
-msgid ""
-"{groups} groups in the model · {total} comparisons · {singles} groups "
-"with a single entity (weight 100, no questions)"
+msgid "{groups} groups in the model · {total} comparisons · {singles} groups with a single entity (weight 100, no questions)"
 msgstr ""
 
 #: src/cli/commands/cmd_weights.py:287
@@ -1091,33 +1021,31 @@ msgstr ""
 msgid "Invalid Sonar JSON keys. Missing keys are: {keys}"
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:109
+#: src/cli/jsonReader/jsonReader.py:111
 #, python-brace-format
 msgid "Invalid Sonar baseComponent keys. Missing keys are: {keys}"
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:123
+#: src/cli/jsonReader/jsonReader.py:125
 #, python-brace-format
 msgid "Invalid Sonar baseComponent TRK measures. Missing keys are: {keys}"
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:129
+#: src/cli/jsonReader/jsonReader.py:131
 msgid "File with valid schema but no metrics data."
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:135
+#: src/cli/jsonReader/jsonReader.py:137
 msgid "Only JSON files are accepted."
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:140
+#: src/cli/jsonReader/jsonReader.py:142
 #, python-brace-format
 msgid "Invalid metric value in \"{key}\" component for the \"{metric}\" metric"
 msgstr ""
 
-#: src/cli/jsonReader/jsonReader.py:160
-msgid ""
-"Failed to validate Sonar JSON metrics. Please check if the file is a "
-"valid Sonar JSON"
+#: src/cli/jsonReader/jsonReader.py:162
+msgid "Failed to validate Sonar JSON metrics. Please check if the file is a valid Sonar JSON"
 msgstr ""
 
 #: src/cli/resources/measure.py:185
@@ -1154,9 +1082,7 @@ msgstr ""
 
 #: src/cli/resources/weights.py:64
 #, python-brace-format
-msgid ""
-"{group}: the weight of {entity} is {value} (expected a number between "
-"{min} and {max})"
+msgid "{group}: the weight of {entity} is {value} (expected a number between {min} and {max})"
 msgstr ""
 
 #: src/cli/resources/weights.py:80
