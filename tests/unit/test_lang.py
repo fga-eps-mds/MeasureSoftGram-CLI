@@ -172,3 +172,15 @@ def test_pt_br_catalog_is_complete():
     ]
     assert untranslated == []
     assert all(catalog.get(message) is not None for message in ARGPARSE_MESSAGES)
+
+
+@pytest.mark.parametrize("catalog", ["msgram.mo", "msgram.po"])
+def test_available_languages_finds_installed_or_source_catalog(
+    monkeypatch, tmp_path, catalog
+):
+    messages = tmp_path / "pt_BR" / "LC_MESSAGES"
+    messages.mkdir(parents=True)
+    (messages / catalog).write_bytes(b"")
+    (tmp_path / "fr" / "LC_MESSAGES").mkdir(parents=True)
+    monkeypatch.setattr(i18n, "LOCALE_DIR", tmp_path)
+    assert i18n.available_languages() == ("en", "pt_BR")

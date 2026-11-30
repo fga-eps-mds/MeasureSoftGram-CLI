@@ -28,8 +28,11 @@ def _with_fallback(languages: list[str]) -> tuple[str, ...]:
 
 def available_languages() -> tuple[str, ...]:
     catalogs = sorted(
-        path.parent.parent.name
-        for path in LOCALE_DIR.glob(f"*/LC_MESSAGES/{DOMAIN}.po")
+        {
+            path.parent.parent.name
+            for suffix in ("mo", "po")
+            for path in LOCALE_DIR.glob(f"*/LC_MESSAGES/{DOMAIN}.{suffix}")
+        }
     )
     return ("en", *catalogs)
 
