@@ -43,7 +43,7 @@ source .venv/bin/activate
 make install
 ```
 
-*(Equivale a `pip install -r requirements.txt`, que instala o próprio pacote em modo editável — o comando `msgram` fica disponível no terminal).*
+*(Equivale a `pip install -r requirements.txt babel` seguido de `make i18n-compile`: instala o próprio pacote em modo editável — o comando `msgram` fica disponível no terminal — e compila as traduções `.mo`. Sem os `.mo`, que não são versionados, a CLI fica sempre em inglês, sem aviso.)*
 
 ### 3. Verificar a instalação
 
@@ -63,6 +63,23 @@ O resultado é gerado em `./msgram-demo/`. O dataset é um export real do SonarC
 
 Para ver o efeito de uma configuração diferente, edite `./msgram-demo/msgram.json` e rode `msgram demo` de novo (apague o arquivo para voltar à configuração padrão).
 
+### 5. Escolher o idioma
+
+A CLI fala inglês e português do Brasil. Grave o idioma uma vez e ele vale para todos os comandos:
+
+```bash
+msgram lang pt_BR    # ou: msgram lang en
+msgram lang          # mostra o idioma atual e de onde ele vem
+msgram lang --reset  # volta a seguir o idioma do sistema
+```
+
+A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se definido; `%APPDATA%\msgram\` no Windows). A ordem de prioridade é:
+
+1. `MSGRAM_LANG`, para uma execução pontual: `MSGRAM_LANG=en msgram -h`;
+2. o idioma gravado pelo `msgram lang`;
+3. o idioma do sistema (`LC_ALL`, `LC_MESSAGES`, `LANG` e `LANGUAGE`; `C`/`POSIX` é inglês);
+4. inglês.
+
 ---
 
 ## Principais Comandos
@@ -78,19 +95,24 @@ Para ver o efeito de uma configuração diferente, edite `./msgram-demo/msgram.j
 | `msgram diff` | Calcula e interpreta a diferença entre os tensores planejado (RP) e desenvolvido (RD) |
 | `msgram norm_diff` | Calcula a norma de Frobenius da diferença entre os tensores RP e RD |
 | `msgram demo` | Executa o pipeline completo sobre o dataset de exemplo embutido |
+| `msgram lang` | Mostra ou grava o idioma das mensagens (`en` ou `pt_BR`) |
 | `msgram <comando> -h` | Exibe as opções de um comando específico |
 
 ### Alvos do Makefile
 
 | Comando | Descrição |
 |---|---|
-| `make install` | Instala as dependências, incluindo o próprio pacote em modo editável |
+| `make install` | Instala as dependências, incluindo o próprio pacote em modo editável, e compila as traduções |
 | `make test` | Roda testes + lint via `tox` |
 | `make lint` | Roda `black` e `flake8` via `tox` |
 | `make format` | Formata o código com `black` |
 | `make build` | Gera os artefatos de distribuição (sdist + wheel) |
 | `make clean` | Remove artefatos de build e caches |
+| `make i18n-extract` | Atualiza o `msgram.pot` e os `.po` com as mensagens do código (Python 3.12+, para pegar o `_()` dentro de f-string) |
+| `make i18n-compile` | Compila os `.po` em `.mo` |
 | `make help` | Lista os alvos disponíveis |
+
+As traduções são feitas no Weblate da [Platform](https://github.com/fga-eps-mds/MeasureSoftGram-Platform#traduções-weblate). A cada push no `develop`, o workflow `i18n.yml` roda o `make i18n-extract` e abre (ou atualiza) o PR `i18n/template` quando há mensagem nova; o Weblate devolve as traduções pelo PR `weblate/translations`.
 
 > 📖 **Flags, valores padrão e o fluxo típico de uso de cada subcomando estão na [Referência da CLI](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/docs/referencia-cli/).**
 

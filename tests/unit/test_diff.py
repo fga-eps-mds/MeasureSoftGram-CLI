@@ -216,6 +216,6 @@ def test_diff_differents_characteristics():
 
     sys.stdout = sys.__stdout__
     output = normalize_cli_output(captured_output.getvalue())
-    assert "Planned and calculated files have differents characteristics" in output
+    assert "Planned and calculated files have different characteristics" in output
 
     shutil.rmtree(config_dirpath)

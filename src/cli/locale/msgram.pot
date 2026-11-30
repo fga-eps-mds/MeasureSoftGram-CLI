@@ -1,0 +1,1101 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-29 22:29-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/cli/aggregate_metrics.py:60 src/cli/aggregate_metrics.py:63
+#: src/cli/aggregate_metrics.py:80
+#, python-brace-format
+msgid "> Error: {error}"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:71
+#, python-brace-format
+msgid "{path} is not a directory."
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:95
+#, python-brace-format
+msgid "> Metrics saved to: {path}\n"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:102
+#, python-brace-format
+msgid "> Processing {file}"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:107
+#, python-brace-format
+msgid "> Error to read metrics in: {path}\n"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:120
+msgid "> Error: Can not read msgram files in provided directory"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:137
+msgid "> Error: Unexpected result from process_github_metrics"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:142
+msgid "> Error: Unexpected measures from should_process_metrics"
+msgstr ""
+
+#: src/cli/aggregate_metrics.py:148
+#, python-brace-format
+msgid "> Error: No metrics where found in the .msgram files from the type: {input_format}"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:6 src/cli/utils.py:205
+msgid "usage: "
+msgstr ""
+
+#: src/cli/argparse_i18n.py:7
+msgid "positional arguments"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:8
+msgid "options"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:9 src/cli/parsers.py:75
+msgid "subcommands"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:10
+msgid "show this help message and exit"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:11
+msgid "show program's version number and exit"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:12
+#, python-format
+msgid " (default: %(default)s)"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:13
+#, python-format
+msgid "argument %(argument_name)s: %(message)s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:14
+#, python-format
+msgid "unrecognized arguments: %s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:15
+#, python-format
+msgid "the following arguments are required: %s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:16
+#, python-format
+msgid "one of the arguments %s is required"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:17
+#, python-format
+msgid "not allowed with argument %s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:18
+#, python-format
+msgid "ambiguous option: %(option)s could match %(matches)s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:19
+#, python-format
+msgid "ignored explicit argument %r"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:20
+msgid "expected one argument"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:21
+msgid "expected at most one argument"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:22
+msgid "expected at least one argument"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:23
+#, python-format
+msgid "unexpected option string: %s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:24
+#, python-format
+msgid "invalid %(type)s value: %(value)r"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:25
+#, python-format
+msgid "invalid choice: %(value)r (choose from %(choices)s)"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:26
+#, python-format
+msgid "can't open '%(filename)s': %(error)s"
+msgstr ""
+
+#: src/cli/argparse_i18n.py:27
+#, python-format
+msgid "unknown parser %(parser_name)r (choices: %(choices)s)"
+msgstr ""
+
+#: src/cli/parsers.py:25 src/cli/parsers.py:190
+msgid "Path to the directory with the model configuration file (msgram.json)."
+msgstr ""
+
+#: src/cli/parsers.py:50
+#, python-brace-format
+msgid "{prog}: error: {message}"
+msgstr ""
+
+#: src/cli/parsers.py:61
+msgid "Terminal contrast theme. Use auto, dark, or light."
+msgstr ""
+
+#: src/cli/parsers.py:69
+msgid "Command line interface for measuresoftgram"
+msgstr ""
+
+#: src/cli/parsers.py:70
+#, python-format
+msgid "Thanks for using %(prog)s!"
+msgstr ""
+
+#: src/cli/parsers.py:77
+msgid "sub-command help"
+msgstr ""
+
+#: src/cli/parsers.py:84
+msgid "Show or change the language of msgram messages"
+msgstr ""
+
+#: src/cli/parsers.py:86
+msgid "Saves the language for every msgram command, so you do not need to set it on each run. The MSGRAM_LANG variable still takes precedence for a single run."
+msgstr ""
+
+#: src/cli/parsers.py:96
+#, python-brace-format
+msgid "Language to save. Available: {languages}"
+msgstr ""
+
+#: src/cli/parsers.py:103
+msgid "Forget the saved language and follow the system locale again"
+msgstr ""
+
+#: src/cli/parsers.py:111
+msgid "Create a init file `.measuresoftgram` with your default organization, product and repositories"
+msgstr ""
+
+#: src/cli/parsers.py:129
+msgid "Run an end-to-end pipeline (init, extract, calculate) on an embedded sample dataset."
+msgstr ""
+
+#: src/cli/parsers.py:139
+msgid "Path to the working directory where the demo results are written."
+msgstr ""
+
+#: src/cli/parsers.py:149
+#, python-brace-format
+msgid "The format of the calculate output (export) values are: {formats}"
+msgstr ""
+
+#: src/cli/parsers.py:157
+msgid "Listing configurations parameters."
+msgstr ""
+
+#: src/cli/parsers.py:172
+msgid "Show configuration file."
+msgstr ""
+
+#: src/cli/parsers.py:180
+msgid "Define the model weights by pairwise comparison (AHP)."
+msgstr ""
+
+#: src/cli/parsers.py:199
+msgid "Redefine only one group, e.g. characteristics or reliability/subcharacteristics."
+msgstr ""
+
+#: src/cli/parsers.py:206
+msgid "Extract supported metrics"
+msgstr ""
+
+#: src/cli/parsers.py:214
+msgid "Path to analysis data directory"
+msgstr ""
+
+#: src/cli/parsers.py:222 src/cli/parsers.py:305
+msgid "Path to the extracted directory"
+msgstr ""
+
+#: src/cli/parsers.py:230
+msgid "Selected label name to be considered in the Story Issues extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"US\", \"User Story\" or \"User Stories\"."
+msgstr ""
+
+#: src/cli/parsers.py:241
+msgid "Selected workflow name to be considered in the CI Feedback Time extraction. Format \"XX YY\", including quotation marks. Default, not case sensitive: \"build\"."
+msgstr ""
+
+#: src/cli/parsers.py:252
+msgid "Filter range of dates considered on extraction, with format \"dd/mm/yyyy-dd/mm/yyyy\", including quotation marks."
+msgstr ""
+
+#: src/cli/parsers.py:261
+msgid "Path to analysis git repository"
+msgstr ""
+
+#: src/cli/parsers.py:269
+msgid "Path to the .csv file of the first release, used for extracting performance efficiency data"
+msgstr ""
+
+#: src/cli/parsers.py:278
+msgid "Path to the .csv file of the second release, used for extracting performance efficiency data"
+msgstr ""
+
+#: src/cli/parsers.py:287
+msgid "Name of the repository associated with the extracted performance efficiency data"
+msgstr ""
+
+#: src/cli/parsers.py:296
+msgid "Calculates all entities"
+msgstr ""
+
+#: src/cli/parsers.py:322
+#, python-brace-format
+msgid "The format of the output (export) values are: {formats}"
+msgstr ""
+
+#: src/cli/parsers.py:332
+msgid "Calculates the Frobenius norm of the difference between tensors RP and RD, which means the quantitative perception of the discrepancy between the planned and developed quality requirements in a release."
+msgstr ""
+
+#: src/cli/parsers.py:344
+msgid "path to the .json file with the planned/wished values for the quality characteristics of a release. quality requirements goals for a release."
+msgstr ""
+
+#: src/cli/parsers.py:355
+msgid "path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
+msgstr ""
+
+#: src/cli/parsers.py:368
+msgid "Calculates and interprets the difference between the planned and developed quantitative perceptions of each quality characteristic, represented by the RP and RD tensors."
+msgstr ""
+
+#: src/cli/parsers.py:380
+msgid "Path to the .json file with the model-calculated values for a release's quality characteristics observed/developed."
+msgstr ""
+
+#: src/cli/parsers.py:391
+msgid "Path to the .json file with the planned/wished values for the quality characteristics of a release. Quality requirements goals for a release."
+msgstr ""
+
+#: src/cli/parsers.py:401
+msgid "The format of the output (export) values is tabular"
+msgstr ""
+
+#: src/cli/utils.py:324
+msgid "Next steps"
+msgstr ""
+
+#: src/cli/utils.py:360
+msgid "Planned"
+msgstr ""
+
+#: src/cli/utils.py:368
+msgid "Developed"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:128 src/cli/utils.py:376
+msgid "Diff"
+msgstr ""
+
+#: src/cli/utils.py:410
+#, python-brace-format
+msgid "The values informed in the .json file {path} must be between 0 and 1.\n"
+msgstr ""
+
+#: src/cli/utils.py:414
+#, python-brace-format
+msgid "Failed to decode the JSON file: {error}\n"
+msgstr ""
+
+#: src/cli/utils.py:420
+#, python-brace-format
+msgid "Failed to decode the JSON file: The values informed in the .json file {path} must be between 0 and 1.\n"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:52
+#, python-brace-format
+msgid "Error reading msgram.json config file in {path}: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:75
+#, python-brace-format
+msgid "No {source} metrics in the extracted files. These configured measures were not calculated: {measures}"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:94
+#, python-brace-format
+msgid "No metrics files found in {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:99
+msgid "Calculating metrics: "
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:113
+#, python-brace-format
+msgid "Error calculating {path}: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:156 src/cli/commands/cmd_demo.py:66
+#: src/cli/commands/cmd_diff.py:123 src/cli/commands/cmd_extract.py:173
+#: src/cli/commands/cmd_init.py:31 src/cli/commands/cmd_list.py:145
+#: src/cli/commands/cmd_norm_diff.py:66
+#, python-brace-format
+msgid "KeyError: args[{error}] - non-existent parameters"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:161
+msgid "Calculate"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:162 src/cli/commands/cmd_diff.py:129
+msgid "> Reading config file:"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:172
+msgid ""
+"\n"
+"> Reading extracted files:"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:183
+#, python-brace-format
+msgid ""
+"\n"
+"Calculations finished with {count} warning(s), see above."
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:188
+msgid ""
+"\n"
+"All calculations performed successfully!"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:194 src/cli/commands/cmd_diff.py:150
+msgid "Done"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:196 src/cli/commands/cmd_diff.py:152
+msgid ""
+"> See the publications for more information: \n"
+"https://dl.acm.org/doi/10.1145/3239235.3267438 \n"
+"https://dl.acm.org/doi/10.1145/3422392.3422450 \n"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:206
+#, python-brace-format
+msgid "{file} does not record the component types (FIL, UTS, TRK). Run msgram extract again to calculate the per-file measures like the Service does."
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:255
+#, python-brace-format
+msgid "WARNING: No extracted file read so no {output_format} was generated!"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:270 src/cli/commands/cmd_diff.py:163
+msgid "Exporting CSV..."
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:274 src/cli/commands/cmd_diff.py:167
+msgid "Exporting JSON..."
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:296
+msgid "TSQMI Score"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:344
+msgid ""
+"Overview - tree:\n"
+"\n"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:375 src/cli/commands/cmd_diff.py:193
+#, python-brace-format
+msgid "Success: {filename} exported as JSON"
+msgstr ""
+
+#: src/cli/commands/cmd_calculate.py:405 src/cli/commands/cmd_diff.py:226
+#, python-brace-format
+msgid "Success: {filename} exported as CSV"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:53
+#, python-brace-format
+msgid "Could not find the embedded sample dataset '{path}' with a Sonar JSON file."
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:79
+msgid "Running an end-to-end pipeline on a sample dataset:"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:80
+#, python-brace-format
+msgid "> Working directory: {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:81
+#, python-brace-format
+msgid "> Sample dataset:    {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:90
+#, python-brace-format
+msgid "> Using existing config file: {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:117
+msgid ""
+"\n"
+"Demo finished successfully!"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:119
+msgid "Demo done"
+msgstr ""
+
+#: src/cli/commands/cmd_demo.py:121
+#, python-brace-format
+msgid ""
+"> The end-to-end pipeline (init -> extract -> calculate) ran on the embedded sample dataset.\n"
+"> Config file:  {config_file}\n"
+"> Result file:  {result_file}\n"
+"> Edit the config file and re-run the demo to see the effect of your changes (delete it to go back to the default configuration).\n"
+"> Inspect the result or re-run with your own data following the README."
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:33
+#, python-brace-format
+msgid "Error reading config file in {path}: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:63 src/cli/commands/cmd_norm_diff.py:51
+#, python-brace-format
+msgid "Error reading calculated file in {path}: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:80
+msgid "The size between planned and developed release vectors is not equal."
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:110
+#, python-brace-format
+msgid "Error calculating: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:133
+msgid ""
+"\n"
+"> Reading calculated file:"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:142
+msgid ""
+"\n"
+"Diff calculation performed successfully!"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:180 src/cli/resources/weight_groups.py:19
+msgid "Characteristics"
+msgstr ""
+
+#: src/cli/commands/cmd_diff.py:237 src/cli/commands/cmd_norm_diff.py:112
+msgid "Planned and calculated files have different characteristics"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:40
+msgid "Could not extract creation date from file. Was the file name to contain a date in the format dd-mm-yyyy-hh-mm"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:44
+#, python-brace-format
+msgid "filename: {filename}"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:67
+msgid "Error: Range of dates for filter must be in format 'dd/mm/yyyy-dd/mm/yyyy'"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:77 src/cli/commands/cmd_extract.py:130
+#: src/cli/commands/cmd_extract.py:234
+#, python-brace-format
+msgid ""
+"\n"
+"> Extract and save metrics [{origin}]:"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:87
+#, python-brace-format
+msgid "Error: could not reach the GitHub API, no metrics were saved ({error})"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:121
+#, python-brace-format
+msgid "No JSON files found in the specified data_path: {path}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:133
+msgid "Extracting files: "
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:152
+#, python-brace-format
+msgid ""
+"\n"
+"\n"
+"Metrics successfully extracted [{valid}/{total} files - {elapsed:0.2f} seconds]!"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:185
+msgid "Error: Some pe_ parameters for extracting the performance efficiency data are missing"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:197
+msgid "It is necessary to pass sonar_path, github_repository or the pe_ parameters"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:203
+msgid "Extract metrics"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:211
+#, python-brace-format
+msgid "FileNotFoundError: extract directory '{path}' does not exists"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:227
+msgid "Error: gh_repository must be specified in order to use gh_ parameters"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:253
+msgid "> Run msgram calculate all -ep 'extracted_path' -cp 'extracted_path' -o 'input_origin'"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:259 src/cli/jsonReader/jsonReader.py:59
+msgid "Reading:"
+msgstr ""
+
+#: src/cli/commands/cmd_extract.py:260
+msgid "Save   :"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:39
+msgid "Init to set config file:"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:42
+#, python-brace-format
+msgid "Created dir: {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:49 src/cli/commands/cmd_list.py:160
+#, python-brace-format
+msgid "MSGram config file '{file}' exists already!"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:52
+#, python-brace-format
+msgid "> Do you want to replace '{file}'?"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:61
+msgid "Error opening or writing to file"
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:63
+#, python-brace-format
+msgid "The file config: '{dir}/msgram.json' was created successfully."
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:70
+#, python-brace-format
+msgid "The file config: '{dir}/msgram.json' not changed..."
+msgstr ""
+
+#: src/cli/commands/cmd_init.py:77
+msgid ""
+"> Run msgram extract -o <source of information> -dp data_path -ep extract_path,\n"
+"  to extract supported metrics!"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:37
+#, python-brace-format
+msgid "MSGRAM_LANG={value} is set in this terminal and takes precedence over the saved language. Run `unset MSGRAM_LANG` to use it."
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:46
+msgid "from the MSGRAM_LANG variable"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:47
+#, python-brace-format
+msgid "saved in {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:48
+msgid "from the system locale"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:49
+msgid "default"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:52
+#, python-brace-format
+msgid "Current language: {language}, {source}"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:57
+#, python-brace-format
+msgid "Available: {languages}"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:59
+msgid "To change it, use: msgram lang <language>"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:67
+msgid "Language back to automatic (system locale)."
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:78
+#, python-brace-format
+msgid "Unsupported language: {language}. Available: {languages}"
+msgstr ""
+
+#: src/cli/commands/cmd_lang.py:86
+#, python-brace-format
+msgid "msgram language set to {language}."
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:46
+msgid "Metric(s):"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:50
+#, python-brace-format
+msgid "Min = {min} and Max = {max}"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:56
+#, python-brace-format
+msgid "Reference values: {range}"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:58
+msgid "End-Metric(s)"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:65
+msgid "Measure(s):"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:67 src/cli/commands/cmd_list.py:107
+msgid "Weight:"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:70
+msgid "End-Measure(s)"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:78
+msgid "End-SubCharacteristic"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:85
+msgid "Sub-characteristic(s):"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:102
+msgid "Characteristic:"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:121
+msgid "End-Characteristic"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:134
+msgid "The user-provided file will be used: "
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:139
+msgid "No configuration file path was given, the default path will be used."
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:149
+msgid "Listing Configuration Parameters"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:152
+msgid "The configuration file was not found. \n"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:153
+msgid "Run 'msgram init' in the desired project to create it.\n"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:155
+msgid "Or use 'msgram init --config_path <path>' to give the path to the file."
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:172
+msgid "To set the weights by pairwise comparison, use: msgram weights"
+msgstr ""
+
+#: src/cli/commands/cmd_list.py:173
+msgid "To set the weights manually, use: `vim .msgram/msgram.json`"
+msgstr ""
+
+#: src/cli/commands/cmd_norm_diff.py:24
+#, python-brace-format
+msgid "Error reading planned file in {path}: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_norm_diff.py:79
+msgid ""
+"\n"
+"Norm diff calculation performed successfully!\n"
+msgstr ""
+
+#: src/cli/commands/cmd_norm_diff.py:83
+msgid "The norm_diff value indicates the difference between the observed quality (Rd) and the planned target (Rp). A norm_diff of 0 means that the observed quality perfectly aligns with the planned target. If norm_diff is not equal to 0, it shows a deviation from the target. In this case, you should determine whether the performance is above or below the planned quality. For a detailed analysis of these differences, use the msgram diff command.\n"
+msgstr ""
+
+#: src/cli/commands/cmd_norm_diff.py:93
+#, python-brace-format
+msgid "Norm Diff: {value}"
+msgstr ""
+
+#: src/cli/commands/cmd_norm_diff.py:126
+#, python-brace-format
+msgid "Error extracting values: {error}\n"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:37
+msgid "[1] moderately  [2] strongly  [3] very strongly  [4] extremely"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:42
+msgid "moderately more important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:43
+msgid "strongly more important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:44
+msgid "very strongly more important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:45
+msgid "extremely more important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:56
+msgid "Choose one of the options shown"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:80
+#, python-brace-format
+msgid "  Which is more important? [1] {a}  [2] {b}  [3] equally"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:87
+#, python-brace-format
+msgid "  How much more important? {options}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:103
+#, python-brace-format
+msgid "{a} × {b}: equally important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:104
+#, python-brace-format
+msgid "{a} × {b}: {preferred} is {phrase}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:112
+msgid "equally important"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:113
+#, python-brace-format
+msgid "{preferred} is {phrase}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:120
+msgid "CR does not apply"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:124
+#, python-brace-format
+msgid "⚠ CR {value}, above {limit}, accepted"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:140
+#, python-brace-format
+msgid "[{title}] {label} ({n} comparison)"
+msgid_plural "[{title}] {label} ({n} comparisons)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/cli/commands/cmd_weights.py:155
+#, python-brace-format
+msgid "  Consistency: does not apply ({n} entities)"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:163
+#, python-brace-format
+msgid "  ✔ Consistency: CR = {value}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:171
+#, python-brace-format
+msgid "  ⚠ Consistency: CR = {value} (above {limit})"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:177
+msgid "    Your answers contradict each other."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:182
+#, python-brace-format
+msgid "    Most likely conflict: {a} × {b}. Suggestion: {suggestion}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:191
+msgid "    [1] redo the group  [2] accept anyway"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:199
+msgid "Summary"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:204
+msgid "before → after"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:211
+msgid "The other groups were not changed."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:243
+#, python-brace-format
+msgid "No configuration file found at {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:244
+msgid "  Run the msgram init command"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:250
+#, python-brace-format
+msgid "The file {path} is not valid JSON: {error}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:265 src/cli/resources/weight_groups.py:29
+#, python-brace-format
+msgid "Group does not exist: {path}"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:266
+msgid "  Valid paths:"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:276
+msgid "Weight definition by pairwise comparison"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:279
+#, python-brace-format
+msgid "{groups} groups in the model · {total} comparisons · {singles} groups with a single entity (weight 100, no questions)"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:287
+msgid "y"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:290
+#, python-brace-format
+msgid "Save the new weights to {path}? [y/N]"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:316
+#, python-brace-format
+msgid "Cancelled. {path} was not changed."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:323
+msgid "No weights to change."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:330
+#, python-brace-format
+msgid "Weights not saved. {path} was not changed."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:338
+#, python-brace-format
+msgid "✔ Weights saved to {path}."
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:352
+#, python-brace-format
+msgid "{label}: one entity, weight 100 with no questions"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:360
+msgid "Group"
+msgstr ""
+
+#: src/cli/commands/cmd_weights.py:362
+#, python-brace-format
+msgid "Group {position}/{total}"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:42
+#, python-brace-format
+msgid "Error calculating {filename}: Failed to decode the JSON file.\n"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:51
+#, python-brace-format
+msgid "No files .{pattern} found inside folder."
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:60
+#, python-brace-format
+msgid "Error  : {error}\n"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:76
+msgid "The file was not found"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:79
+#, python-brace-format
+msgid "File {name} is a directory"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:83
+#, python-brace-format
+msgid "Failed to decode the JSON file. {error}"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:98
+#, python-brace-format
+msgid "Invalid Sonar JSON keys. Missing keys are: {keys}"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:111
+#, python-brace-format
+msgid "Invalid Sonar baseComponent keys. Missing keys are: {keys}"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:125
+#, python-brace-format
+msgid "Invalid Sonar baseComponent TRK measures. Missing keys are: {keys}"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:131
+msgid "File with valid schema but no metrics data."
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:137
+msgid "Only JSON files are accepted."
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:142
+#, python-brace-format
+msgid "Invalid metric value in \"{key}\" component for the \"{metric}\" metric"
+msgstr ""
+
+#: src/cli/jsonReader/jsonReader.py:162
+msgid "Failed to validate Sonar JSON metrics. Please check if the file is a valid Sonar JSON"
+msgstr ""
+
+#: src/cli/resources/measure.py:185
+#, python-brace-format
+msgid "Measure '{measure}' could not be calculated. Missing metrics: {metrics}"
+msgstr ""
+
+#: src/cli/resources/measure.py:203
+#, python-brace-format
+msgid "Measure '{key}' could not be calculated: {error}"
+msgstr ""
+
+#: src/cli/resources/perf_eff_parser.py:75
+#, python-brace-format
+msgid "Error parsing csv files: {error}\n"
+msgstr ""
+
+#: src/cli/resources/weight_groups.py:20
+msgid "subcharacteristics"
+msgstr ""
+
+#: src/cli/resources/weight_groups.py:21
+msgid "measures"
+msgstr ""
+
+#: src/cli/resources/weight_groups.py:94
+#, python-brace-format
+msgid "Entities outside the group {path}: {entities}"
+msgstr ""
+
+#: src/cli/resources/weights.py:39
+msgid "missing"
+msgstr ""
+
+#: src/cli/resources/weights.py:64
+#, python-brace-format
+msgid "{group}: the weight of {entity} is {value} (expected a number between {min} and {max})"
+msgstr ""
+
+#: src/cli/resources/weights.py:80
+#, python-brace-format
+msgid "{group}: the sum is {total} (expected {expected})"
+msgstr ""
+
+#: src/cli/resources/weights.py:92
+#, python-brace-format
+msgid "Invalid weights in {file}"
+msgstr ""
+
+#: src/cli/resources/weights.py:94
+msgid "  Fix the file or use: msgram weights"
+msgstr ""
+
