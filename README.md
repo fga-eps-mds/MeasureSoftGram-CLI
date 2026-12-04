@@ -141,6 +141,7 @@ pytest tests/unit/test_calculate.py
 
 A documentação oficial e completa é central: **[MeasureSoftGram Docs](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/)**. Este repositório guarda apenas o código do componente e um resumo. As páginas mais relevantes para esta CLI:
 
+- [Manual de instalação e uso (2026.2)](https://fga-eps-mds.github.io/2026.2-MeasureSoftGram-DOC/docs/produto/manual-instalacao/) — guia para o usuário final (instalação via PyPI, `init`, `weights`, `extract` e `calculate`)
 - [Primeiros passos](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/docs/primeiros-passos/) — tutorial da instalação até o primeiro relatório de qualidade
 - [Referência da CLI](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/docs/referencia-cli/) — subcomandos, flags, valores padrão e fluxo típico
 - [Como usar](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/docs/como-usar/) — uso da CLI, como subir o sistema completo e problemas comuns
