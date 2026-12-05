@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:29-0300\n"
+"POT-Creation-Date: 2026-12-01 19:31+0000\n"
 "PO-Revision-Date: 2026-11-22 03:37-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -860,161 +860,161 @@ msgstr "extremamente mais importante"
 msgid "Choose one of the options shown"
 msgstr "Escolha uma das opções mostradas"
 
-#: src/cli/commands/cmd_weights.py:80
+#: src/cli/commands/cmd_weights.py:83
 #, python-brace-format
 msgid "  Which is more important? [1] {a}  [2] {b}  [3] equally"
 msgstr "  Qual é mais importante? [1] {a}  [2] {b}  [3] igualmente"
 
-#: src/cli/commands/cmd_weights.py:87
+#: src/cli/commands/cmd_weights.py:90
 #, python-brace-format
 msgid "  How much more important? {options}"
 msgstr "  Quanto mais importante? {options}"
 
-#: src/cli/commands/cmd_weights.py:103
+#: src/cli/commands/cmd_weights.py:106
 #, python-brace-format
 msgid "{a} × {b}: equally important"
 msgstr "{a} × {b}: igualmente importantes"
 
-#: src/cli/commands/cmd_weights.py:104
+#: src/cli/commands/cmd_weights.py:107
 #, python-brace-format
 msgid "{a} × {b}: {preferred} is {phrase}"
 msgstr "{a} × {b}: {preferred} é {phrase}"
 
-#: src/cli/commands/cmd_weights.py:112
+#: src/cli/commands/cmd_weights.py:115
 msgid "equally important"
 msgstr "igualmente importantes"
 
-#: src/cli/commands/cmd_weights.py:113
+#: src/cli/commands/cmd_weights.py:116
 #, python-brace-format
 msgid "{preferred} is {phrase}"
 msgstr "{preferred} é {phrase}"
 
-#: src/cli/commands/cmd_weights.py:120
+#: src/cli/commands/cmd_weights.py:123
 msgid "CR does not apply"
 msgstr "CR não se aplica"
 
-#: src/cli/commands/cmd_weights.py:124
+#: src/cli/commands/cmd_weights.py:127
 #, python-brace-format
 msgid "⚠ CR {value}, above {limit}, accepted"
 msgstr "⚠ CR {value}, acima de {limit}, aceito"
 
-#: src/cli/commands/cmd_weights.py:140
+#: src/cli/commands/cmd_weights.py:143
 #, python-brace-format
 msgid "[{title}] {label} ({n} comparison)"
 msgid_plural "[{title}] {label} ({n} comparisons)"
 msgstr[0] "[{title}] {label} ({n} comparação)"
 msgstr[1] "[{title}] {label} ({n} comparações)"
 
-#: src/cli/commands/cmd_weights.py:155
+#: src/cli/commands/cmd_weights.py:158
 #, python-brace-format
 msgid "  Consistency: does not apply ({n} entities)"
 msgstr "  Consistência: não se aplica ({n} entidades)"
 
-#: src/cli/commands/cmd_weights.py:163
+#: src/cli/commands/cmd_weights.py:166
 #, python-brace-format
 msgid "  ✔ Consistency: CR = {value}"
 msgstr "  ✔ Consistência: CR = {value}"
 
-#: src/cli/commands/cmd_weights.py:171
+#: src/cli/commands/cmd_weights.py:174
 #, python-brace-format
 msgid "  ⚠ Consistency: CR = {value} (above {limit})"
 msgstr "  ⚠ Consistência: CR = {value} (acima de {limit})"
 
-#: src/cli/commands/cmd_weights.py:177
+#: src/cli/commands/cmd_weights.py:180
 msgid "    Your answers contradict each other."
 msgstr "    Suas respostas se contradizem."
 
-#: src/cli/commands/cmd_weights.py:182
+#: src/cli/commands/cmd_weights.py:185
 #, python-brace-format
 msgid "    Most likely conflict: {a} × {b}. Suggestion: {suggestion}"
 msgstr "    Conflito mais provável: {a} × {b}. Sugestão: {suggestion}"
 
-#: src/cli/commands/cmd_weights.py:191
+#: src/cli/commands/cmd_weights.py:194
 msgid "    [1] redo the group  [2] accept anyway"
 msgstr "    [1] refazer o grupo  [2] aceitar mesmo assim"
 
-#: src/cli/commands/cmd_weights.py:199
+#: src/cli/commands/cmd_weights.py:202
 msgid "Summary"
 msgstr "Resumo"
 
-#: src/cli/commands/cmd_weights.py:204
+#: src/cli/commands/cmd_weights.py:207
 msgid "before → after"
 msgstr "antes → depois"
 
-#: src/cli/commands/cmd_weights.py:211
+#: src/cli/commands/cmd_weights.py:214
 msgid "The other groups were not changed."
 msgstr "Os demais grupos não foram alterados."
 
-#: src/cli/commands/cmd_weights.py:243
+#: src/cli/commands/cmd_weights.py:246
 #, python-brace-format
 msgid "No configuration file found at {path}"
 msgstr "Nenhum arquivo de configuração encontrado em {path}"
 
-#: src/cli/commands/cmd_weights.py:244
+#: src/cli/commands/cmd_weights.py:247
 msgid "  Run the msgram init command"
 msgstr "  Execute o comando msgram init"
 
-#: src/cli/commands/cmd_weights.py:250
+#: src/cli/commands/cmd_weights.py:253
 #, python-brace-format
 msgid "The file {path} is not valid JSON: {error}"
 msgstr "O arquivo {path} não é um JSON válido: {error}"
 
-#: src/cli/commands/cmd_weights.py:265 src/cli/resources/weight_groups.py:29
+#: src/cli/commands/cmd_weights.py:268 src/cli/resources/weight_groups.py:29
 #, python-brace-format
 msgid "Group does not exist: {path}"
 msgstr "Grupo inexistente: {path}"
 
-#: src/cli/commands/cmd_weights.py:266
+#: src/cli/commands/cmd_weights.py:269
 msgid "  Valid paths:"
 msgstr "  Caminhos válidos:"
 
-#: src/cli/commands/cmd_weights.py:276
+#: src/cli/commands/cmd_weights.py:279
 msgid "Weight definition by pairwise comparison"
 msgstr "Definição de pesos por comparação"
 
-#: src/cli/commands/cmd_weights.py:279
+#: src/cli/commands/cmd_weights.py:282
 #, python-brace-format
 msgid "{groups} groups in the model · {total} comparisons · {singles} groups with a single entity (weight 100, no questions)"
 msgstr "{groups} grupos no modelo · {total} comparações · {singles} grupos com uma entidade (peso 100, sem perguntas)"
 
-#: src/cli/commands/cmd_weights.py:287
+#: src/cli/commands/cmd_weights.py:290
 msgid "y"
 msgstr "s"
 
-#: src/cli/commands/cmd_weights.py:290
+#: src/cli/commands/cmd_weights.py:293
 #, python-brace-format
 msgid "Save the new weights to {path}? [y/N]"
 msgstr "Gravar os novos pesos em {path}? [s/N]"
 
-#: src/cli/commands/cmd_weights.py:316
+#: src/cli/commands/cmd_weights.py:319
 #, python-brace-format
 msgid "Cancelled. {path} was not changed."
 msgstr "Cancelado. {path} não foi alterado."
 
-#: src/cli/commands/cmd_weights.py:323
+#: src/cli/commands/cmd_weights.py:326
 msgid "No weights to change."
 msgstr "Nenhum peso a alterar."
 
-#: src/cli/commands/cmd_weights.py:330
+#: src/cli/commands/cmd_weights.py:333
 #, python-brace-format
 msgid "Weights not saved. {path} was not changed."
 msgstr "Pesos não gravados. {path} não foi alterado."
 
-#: src/cli/commands/cmd_weights.py:338
+#: src/cli/commands/cmd_weights.py:341
 #, python-brace-format
 msgid "✔ Weights saved to {path}."
 msgstr "✔ Pesos gravados em {path}."
 
-#: src/cli/commands/cmd_weights.py:352
+#: src/cli/commands/cmd_weights.py:355
 #, python-brace-format
 msgid "{label}: one entity, weight 100 with no questions"
 msgstr "{label}: uma entidade, peso 100 sem perguntas"
 
-#: src/cli/commands/cmd_weights.py:360
+#: src/cli/commands/cmd_weights.py:363
 msgid "Group"
 msgstr "Grupo"
 
-#: src/cli/commands/cmd_weights.py:362
+#: src/cli/commands/cmd_weights.py:365
 #, python-brace-format
 msgid "Group {position}/{total}"
 msgstr "Grupo {position}/{total}"
