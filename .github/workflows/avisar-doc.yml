@@ -1,0 +1,20 @@
+name: Avisar o DOC
+
+on:
+  workflow_run:
+    workflows: ["Rodar Testes"]
+    types: [completed]
+    branches: [develop]
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  avisar:
+    if: >-
+      startsWith(github.event.repository.name, '2026.2-') && (
+        github.event_name == 'release' ||
+        (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    uses: fga-eps-mds/2026.2-MeasureSoftGram-DOC/.github/workflows/avisar.yml@main
+    secrets: inherit
