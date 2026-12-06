@@ -44,7 +44,17 @@ def _config_with_debt_weight(weight):
 def _flat_config(*weights):
     return {
         "characteristics": [
-            {"key": f"c{i}", "weight": weight, "subcharacteristics": []}
+            {
+                "key": f"c{i}",
+                "weight": weight,
+                "subcharacteristics": [
+                    {
+                        "key": f"s{i}",
+                        "weight": 100,
+                        "measures": [{"key": f"m{i}", "weight": 100}],
+                    }
+                ],
+            }
             for i, weight in enumerate(weights)
         ]
     }
@@ -114,6 +124,25 @@ def test_single_entity_group_must_weigh_100():
     assert validate_weights(_flat_config(100)) == []
     assert validate_weights(_flat_config(90)) == [
         "Características: a soma é 90 (esperado 100)"
+    ]
+
+
+def test_subcharacteristic_without_measures_is_an_error():
+    config = _flat_config(100)
+    config["characteristics"][0]["subcharacteristics"][0]["measures"] = []
+
+    assert validate_weights(config) == [
+        "c0 › s0 › medidas: o grupo não tem nenhuma entidade (esperado ao menos uma)"
+    ]
+
+
+def test_characteristic_without_subcharacteristics_is_an_error():
+    config = _flat_config(100)
+    config["characteristics"][0]["subcharacteristics"] = []
+
+    assert validate_weights(config) == [
+        "c0 › subcaracterísticas: o grupo não tem nenhuma entidade "
+        "(esperado ao menos uma)"
     ]
 
 

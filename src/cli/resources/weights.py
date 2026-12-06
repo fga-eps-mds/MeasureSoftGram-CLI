@@ -1,33 +1,21 @@
 """Validação dos pesos do msgram.json (DOC#302).
 
 Em cada grupo (as características, as subcaracterísticas de uma característica
-e as medidas de uma subcaracterística) os pesos devem somar 100, como no
-arquivo gerado pelo msgram init e como o Service exige. O Core agrega pela
-norma ponderada, então uma soma diferente não quebra o cálculo, mas os pesos
-deixam de significar porcentagens. Por decisão do PO, isso é erro: o
-calculate não calcula e o list termina com código diferente de zero.
+e as medidas de uma subcaracterística) os pesos devem somar 100.
 """
 
-import math
-from numbers import Real
+from core.weights import (
+    EXPECTED_SUM,
+    MAX_WEIGHT,
+    MIN_WEIGHT,
+    WeightError,
+    WeightErrorKind,
+    find_weight_errors,
+)
 
 from src.cli.i18n import _
 from src.cli.resources.weight_groups import list_groups
 from src.cli.utils import print_error, print_output
-
-EXPECTED_SUM = 100
-MIN_WEIGHT = 0
-MAX_WEIGHT = 100
-SUM_TOLERANCE = 1e-9
-
-
-def _is_valid_weight(value) -> bool:
-    return (
-        isinstance(value, Real)
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-        and MIN_WEIGHT <= value <= MAX_WEIGHT
-    )
 
 
 def _format_number(value) -> str:
@@ -42,48 +30,36 @@ def _format_value(value) -> str:
     return str(value)
 
 
+def _describe(error: WeightError, group_label: str) -> str:
+    if error.kind is WeightErrorKind.INVALID_WEIGHT:
+        return _(
+            "{group}: the weight of {entity} is {value} "
+            "(expected a number between {min} and {max})"
+        ).format(
+            group=group_label,
+            entity=error.entity,
+            value=_format_value(error.value),
+            min=MIN_WEIGHT,
+            max=MAX_WEIGHT,
+        )
+    if error.kind is WeightErrorKind.EMPTY_GROUP:
+        return _("{group}: the group has no entity (expected at least one)").format(
+            group=group_label
+        )
+    return _("{group}: the sum is {total} (expected {expected})").format(
+        group=group_label,
+        total=_format_number(error.total),
+        expected=EXPECTED_SUM,
+    )
+
+
 def validate_weights(config: dict) -> list:
-    """Devolve a lista de problemas de peso de todos os grupos do config.
-
-    Um grupo com algum peso inválido (ausente, não numérico ou fora de 0 a 100)
-    tem o peso apontado e não tem a soma conferida. Grupos vazios são ignorados.
-    """
-    errors = []
-    for group in list_groups(config):
-        if not group.entities:
-            continue
-
-        invalid = [
-            (entity, group.weights.get(entity))
-            for entity in group.entities
-            if not _is_valid_weight(group.weights.get(entity))
-        ]
-        if invalid:
-            errors.extend(
-                _(
-                    "{group}: the weight of {entity} is {value} "
-                    "(expected a number between {min} and {max})"
-                ).format(
-                    group=group.label,
-                    entity=entity,
-                    value=_format_value(value),
-                    min=MIN_WEIGHT,
-                    max=MAX_WEIGHT,
-                )
-                for entity, value in invalid
-            )
-            continue
-
-        total = sum(group.weights[entity] for entity in group.entities)
-        if not math.isclose(total, EXPECTED_SUM, abs_tol=SUM_TOLERANCE):
-            errors.append(
-                _("{group}: the sum is {total} (expected {expected})").format(
-                    group=group.label,
-                    total=_format_number(total),
-                    expected=EXPECTED_SUM,
-                )
-            )
-    return errors
+    """Devolve a lista de problemas de peso de todos os grupos do config."""
+    labels = {group.path: group.label for group in list_groups(config)}
+    return [
+        _describe(error, labels[error.group_path])
+        for error in find_weight_errors(config)
+    ]
 
 
 def format_weight_errors(errors: list, config_file) -> list:

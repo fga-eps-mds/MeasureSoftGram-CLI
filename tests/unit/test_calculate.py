@@ -3,6 +3,7 @@ import os
 import shutil
 import sys
 import tempfile
+from contextlib import nullcontext
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -130,11 +131,14 @@ def test_calculate_file(output_format, multiple_files):
         "config_path": Path(config_dirpath),
         "extracted_path": Path(extract_dirpath + (f"/{extracted_file_name}")),
     }
-    if not multiple_files:
-        calculate_patch = patch("builtins.input", return_value=output_format)
-        calculate_patch.start()
 
-    command_calculate(args)
+    input_patch = (
+        nullcontext()
+        if multiple_files
+        else patch("builtins.input", return_value=output_format)
+    )
+    with input_patch:
+        command_calculate(args)
 
     if multiple_files is False:
         assert len(os.listdir(config_dirpath)) == 1
