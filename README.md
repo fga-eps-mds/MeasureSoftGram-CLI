@@ -80,6 +80,51 @@ A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se 
 3. o idioma do sistema (`LC_ALL`, `LC_MESSAGES`, `LANG` e `LANGUAGE`; `C`/`POSIX` é inglês);
 4. inglês.
 
+### 6. Definir pesos do modelo (AHP)
+
+Em vez de editar porcentagens manualmente no `.msgram/msgram.json`, use `msgram weights` para definir os pesos por comparação par a par (AHP). O comando calcula as prioridades, verifica a razão de consistência (CR ≤ 0,10 nos grupos com 3 ou mais itens) e só grava o campo `weight` depois de uma confirmação final:
+
+```bash
+msgram weights                                         # percorre todos os grupos do modelo
+msgram weights --group characteristics                 # redefine apenas um grupo
+msgram weights -cp ./meu-projeto/.msgram               # usa outro diretório de configuração
+```
+
+Exemplo de sessão real (`MSGRAM_LANG=pt_BR`, logo após o `msgram init`), redefinindo o grupo de características:
+
+```text
+$ msgram weights --group characteristics
+──────────────────────────────── MSGram ────────────────────────────────
+
+[Grupo] Características (3 comparações)
+(1/3) reliability × maintainability
+  Qual é mais importante? [1] reliability  [2] maintainability  [3] igualmente: 3
+(2/3) reliability × functional_suitability
+  Qual é mais importante? [1] reliability  [2] functional_suitability  [3] igualmente: 1
+  Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+(3/3) maintainability × functional_suitability
+  Qual é mais importante? [1] maintainability  [2] functional_suitability  [3] igualmente: 1
+  Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+  ✔ Consistência: CR = 0,00
+
+──────────────────────────────── Resumo ────────────────────────────────
+
+Características (CR 0,00)
+  reliability × maintainability: igualmente importantes
+  reliability × functional_suitability: reliability é moderadamente mais importante
+  maintainability × functional_suitability: maintainability é moderadamente mais importante
+                                 antes → depois
+  reliability                     34 → 43
+  maintainability                 33 → 43
+  functional_suitability          33 → 14
+
+ℹ Os demais grupos não foram alterados.
+Gravar os novos pesos em .msgram/msgram.json? [s/N]: s
+✔ Pesos gravados em .msgram/msgram.json.
+```
+
+Sem `--group`, o comando mostra antes um cabeçalho com o total de grupos e comparações do modelo e percorre os grupos como `[Grupo 1/N]`, `[Grupo 2/N]`…
+
 ---
 
 ## Principais Comandos
@@ -90,6 +135,7 @@ A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se 
 |---|---|
 | `msgram init` | Cria o arquivo de configuração padrão do modelo (`.msgram/msgram.json`) |
 | `msgram list` | Lista os parâmetros da configuração atual |
+| `msgram weights` | Define os pesos do modelo por comparação par a par (AHP) |
 | `msgram extract` | Extrai as métricas suportadas a partir dos arquivos de análise |
 | `msgram calculate` | Calcula os valores das entidades do modelo a partir das métricas extraídas |
 | `msgram diff` | Calcula e interpreta a diferença entre os tensores planejado (RP) e desenvolvido (RD) |

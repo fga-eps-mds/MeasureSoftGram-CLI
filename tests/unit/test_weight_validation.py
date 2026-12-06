@@ -127,6 +127,12 @@ def test_single_entity_group_must_weigh_100():
     ]
 
 
+def test_group_with_all_zero_weights_is_rejected():
+    assert validate_weights(_flat_config(0, 0, 0)) == [
+        "Características: a soma é 0 (esperado 100)"
+    ]
+
+
 def test_subcharacteristic_without_measures_is_an_error():
     config = _flat_config(100)
     config["characteristics"][0]["subcharacteristics"][0]["measures"] = []
@@ -197,3 +203,33 @@ def test_calculate_stops_before_calculating(tmp_path, capsys):
     assert f"{MODIFIABILITY}: a soma é 105 (esperado 100)" in out
     assert "Reading extracted files" not in out
     assert "TSQMI" not in out
+
+
+@patch("src.cli.commands.cmd_calculate.calculate_metrics")
+def test_calculate_rejects_all_zero_weights_group(
+    mock_calculate_metrics, tmp_path, capsys
+):
+    config = copy.deepcopy(pre_config)
+    for characteristic in config["characteristics"]:
+        for subcharacteristic in characteristic["subcharacteristics"]:
+            if subcharacteristic["key"] == "modifiability":
+                for measure in subcharacteristic["measures"]:
+                    measure["weight"] = 0
+
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "msgram.json").write_text(json.dumps(config))
+
+    with pytest.raises(SystemExit) as exit_info:
+        command_calculate(
+            {
+                "output_format": "tabular",
+                "config_path": config_dir,
+                "extracted_path": EXTRACTED,
+            }
+        )
+
+    assert exit_info.value.code == 1
+    out = normalize_cli_output(capsys.readouterr().out)
+    assert f"{MODIFIABILITY}: a soma é 0 (esperado 100)" in out
+    mock_calculate_metrics.assert_not_called()
