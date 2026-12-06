@@ -1122,6 +1122,11 @@ msgstr "{group}: o peso de {entity} é {value} (esperado um número entre {min} 
 msgid "{group}: the sum is {total} (expected {expected})"
 msgstr "{group}: a soma é {total} (esperado {expected})"
 
+#: src/cli/resources/weights.py:53
+#, python-brace-format
+msgid "{group}: the group has no entity (expected at least one)"
+msgstr "{group}: o grupo não tem nenhuma entidade (esperado ao menos uma)"
+
 #: src/cli/resources/weights.py:92
 #, python-brace-format
 msgid "Invalid weights in {file}"
