@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 19:31+0000\n"
+"POT-Creation-Date: 2026-12-06 02:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1076,31 +1076,31 @@ msgstr ""
 msgid "Entities outside the group {path}: {entities}"
 msgstr ""
 
-#: src/cli/resources/weights.py:39
+#: src/cli/resources/weights.py:27
 msgid "missing"
 msgstr ""
 
-#: src/cli/resources/weights.py:64
+#: src/cli/resources/weights.py:36
 #, python-brace-format
 msgid "{group}: the weight of {entity} is {value} (expected a number between {min} and {max})"
 msgstr ""
 
-#: src/cli/resources/weights.py:80
-#, python-brace-format
-msgid "{group}: the sum is {total} (expected {expected})"
-msgstr ""
-
-#: src/cli/resources/weights.py:53
+#: src/cli/resources/weights.py:46
 #, python-brace-format
 msgid "{group}: the group has no entity (expected at least one)"
 msgstr ""
 
-#: src/cli/resources/weights.py:92
+#: src/cli/resources/weights.py:49
+#, python-brace-format
+msgid "{group}: the sum is {total} (expected {expected})"
+msgstr ""
+
+#: src/cli/resources/weights.py:68
 #, python-brace-format
 msgid "Invalid weights in {file}"
 msgstr ""
 
-#: src/cli/resources/weights.py:94
+#: src/cli/resources/weights.py:70
 msgid "  Fix the file or use: msgram weights"
 msgstr ""
 
