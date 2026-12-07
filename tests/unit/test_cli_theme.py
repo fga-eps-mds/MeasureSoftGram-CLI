@@ -53,6 +53,7 @@ def test_auto_theme_detects_terminal_background(monkeypatch):
 
 
 def test_auto_theme_fallback_is_safe_when_colorfgbg_is_missing(monkeypatch):
+    monkeypatch.setattr(cli_utils, "_detect_os_theme", lambda: None)
     monkeypatch.delenv("COLORFGBG", raising=False)
     monkeypatch.setenv("MSGRAM_COLOR_THEME", "dark")
 
@@ -150,6 +151,7 @@ def test_progress_styles_follow_active_theme():
 
 
 def test_invalid_theme_falls_back_to_safe_theme(monkeypatch):
+    monkeypatch.setattr(cli_utils, "_detect_os_theme", lambda: None)
     monkeypatch.delenv("COLORFGBG", raising=False)
 
     cli_utils.configure_theme("sepia")
@@ -261,6 +263,19 @@ def test_make_progress_bar_uses_themed_error_style():
     progress = cli_utils.make_progress_bar()
 
     assert progress is not None
+
+
+def test_confirm_without_terminal_answers_no(monkeypatch):
+    dummy_console = DummyConsole()
+    monkeypatch.setattr(cli_utils, "console", dummy_console)
+
+    def eof_confirm(prompt, console):
+        raise EOFError
+
+    monkeypatch.setattr(cli_utils.Confirm, "ask", eof_confirm)
+
+    assert cli_utils.ask_confirm("> Continue?") is False
+    assert dummy_console.popped == 1
 
 
 def test_confirm_wrapper_uses_themed_text_and_returns_boolean(monkeypatch):

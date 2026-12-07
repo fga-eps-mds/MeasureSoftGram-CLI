@@ -1,0 +1,240 @@
+# serializer version: 1
+# name: test_diff_and_norm_diff_against_planned
+  list([
+    dict({
+      'characteristic': 'maintainability',
+      'developed': 0.762885,
+      'diff': 0.0,
+      'planned': '0.7',
+      'repository': 'fga-eps-mds-2026.2-MeasureSoftGram-CLI',
+      'version': '25-10-2026-17-57',
+    }),
+    dict({
+      'characteristic': 'reliability',
+      'developed': 0.940506,
+      'diff': 0.0,
+      'planned': '0.9',
+      'repository': 'fga-eps-mds-2026.2-MeasureSoftGram-CLI',
+      'version': '25-10-2026-17-57',
+    }),
+  ])
+# ---
+# name: test_diff_and_norm_diff_against_planned.1
+  0.065605
+# ---
+# name: test_list_shows_config_created_by_init
+  '''
+  ℹ The user-provided file will be used:
+  ─────────────────────────────────────────── Listing Configuration Parameters ───────────────────────────────────────────
+  
+  ℹ MSGram config file 'msgram.json' exists already!
+  ℹ
+  Characteristic:
+  reliability
+  Weight: 34%
+  Sub-characteristic(s):
+  Sub-characteristic(s):
+  │  maturity
+  │  Weight: 50%
+  │  │  Measure(s):
+  │  │  │  ci_feedback_time
+  │  │  │  Weight: 100%
+  │  │  │  Metric(s):
+  │  │  │  └─sum_ci_feedback_times
+  │  │  │  └─total_builds
+  │  │  │  │ Reference values: Min = 1 and Max = 900
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  End-SubCharacteristic
+  │  testing_status
+  │  Weight: 50%
+  │  │  Measure(s):
+  │  │  │  passed_tests
+  │  │  │  Weight: 33%
+  │  │  │  Metric(s):
+  │  │  │  └─tests
+  │  │  │  └─test_failures
+  │  │  │  └─test_errors
+  │  │  │  │ Reference values: Min = 0 and Max = 1
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  │  │  Measure(s):
+  │  │  │  test_builds
+  │  │  │  Weight: 33%
+  │  │  │  Metric(s):
+  │  │  │  └─tests
+  │  │  │  └─test_execution_time
+  │  │  │  │ Reference values: Min = 0 and Max = 300000
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  │  │  Measure(s):
+  │  │  │  test_coverage
+  │  │  │  Weight: 34%
+  │  │  │  Metric(s):
+  │  │  │  └─coverage
+  │  │  │  │ Reference values: Min = 60 and Max = 100
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  End-SubCharacteristic
+  End-Characteristic
+  ℹ
+  Characteristic:
+  maintainability
+  Weight: 33%
+  Sub-characteristic(s):
+  │  modifiability
+  │  Weight: 100%
+  │  │  Measure(s):
+  │  │  │  non_complex_file_density
+  │  │  │  Weight: 25%
+  │  │  │  Metric(s):
+  │  │  │  └─functions
+  │  │  │  └─complexity
+  │  │  │  │ Reference values: Min = 0 and Max = 10
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  │  │  Measure(s):
+  │  │  │  commented_file_density
+  │  │  │  Weight: 25%
+  │  │  │  Metric(s):
+  │  │  │  └─comment_lines_density
+  │  │  │  │ Reference values: Min = 10 and Max = 30
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  │  │  Measure(s):
+  │  │  │  duplication_absense
+  │  │  │  Weight: 25%
+  │  │  │  Metric(s):
+  │  │  │  └─duplicated_lines_density
+  │  │  │  │ Reference values: Min = 0 and Max = 5
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  │  │  Measure(s):
+  │  │  │  technical_debt_ratio
+  │  │  │  Weight: 25%
+  │  │  │  Metric(s):
+  │  │  │  └─sqale_debt_ratio
+  │  │  │  │ Reference values: Min = 0 and Max = 20
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  End-SubCharacteristic
+  End-Characteristic
+  ℹ
+  Characteristic:
+  functional_suitability
+  Weight: 33%
+  Sub-characteristic(s):
+  │  functional_completeness
+  │  Weight: 100%
+  │  │  Measure(s):
+  │  │  │  team_throughput
+  │  │  │  Weight: 100%
+  │  │  │  Metric(s):
+  │  │  │  └─resolved_issues
+  │  │  │  └─total_issues
+  │  │  │  │ Reference values: Min = 45 and Max = 100
+  │  │  │  End-Metric(s)
+  │  │  End-Measure(s)
+  End-SubCharacteristic
+  End-Characteristic
+  
+  ℹ To set the weights by pairwise comparison, use: msgram weights
+  ℹ To set the weights manually, use: `vim .msgram/msgram.json`
+  
+  '''
+# ---
+# name: test_sonar_calculate_csv
+  dict({
+    'commented_file_density': 0.053421,
+    'duplication_absense': 1.0,
+    'maintainability': 0.762885,
+    'modifiability': 0.762885,
+    'non_complex_file_density': 0.579778,
+    'passed_tests': 1.0,
+    'reliability': 0.940506,
+    'repository': 'fga-eps-mds-2026.2-MeasureSoftGram-CLI',
+    'technical_debt_ratio': 0.994474,
+    'test_builds': 0.999327,
+    'test_coverage': 0.8175,
+    'testing_status': 0.940506,
+    'tsqmi': 0.858946,
+    'version': '25-10-2026-17-57',
+  })
+# ---
+# name: test_sonar_calculate_terminal_output[tabular]
+  '''
+                                               ╭─────── TSQMI Score ────────╮
+                                               │                            │
+                                               │ 0.858946 │
+                                               │                            │
+                                               ╰────────────────────────────╯
+  
+  
+                    characteristics                                                 subcharacteristics
+  ╭───────────────────────┬─────────────────────────╮               ╭────────────────────────┬────────────────────────╮
+  │ characteristics       │ values                  │               │ subcharacteristics     │ values                 │
+  ├───────────────────────┼─────────────────────────┤               ├────────────────────────┼────────────────────────┤
+  │ reliability           │ 0.940506 │               │ testing_status         │ 0.940506 │
+  │ maintainability       │ 0.762885 │               │ modifiability          │ 0.762885 │
+  ╰───────────────────────┴─────────────────────────╯               ╰────────────────────────┴────────────────────────╯
+                       measures
+  ╭──────────────────────────┬──────────────────────╮
+  │ measures                 │ values               │
+  ├──────────────────────────┼──────────────────────┤
+  │ passed_tests             │ 1.0                  │
+  │ test_builds              │ 0.999327 │
+  │ test_coverage            │ 0.8175               │
+  │ non_complex_file_density │ 0.579778 │
+  │ commented_file_density   │ 0.053421 │
+  │ duplication_absense      │ 1.0                  │
+  │ technical_debt_ratio     │ 0.994474 │
+  ╰──────────────────────────┴──────────────────────╯
+  
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  
+  
+  ╭──────────────────────────────────────────────────────── Done ────────────────────────────────────────────────────────╮
+  │                                                                                                                      │
+  │  > See the publications for more information:                                                                        │
+  │  https://dl.acm.org/doi/10.1145/3239235.3267438                                                                      │
+  │  https://dl.acm.org/doi/10.1145/3422392.3422450                                                                      │
+  │                                                                                                                      │
+  │                                                                                                                      │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  
+  '''
+# ---
+# name: test_sonar_calculate_terminal_output[tree]
+  '''
+  ℹ Overview - tree:
+  
+  
+  ℹ tsqmi: 0.858946
+  ℹ ├── reliability: 0.940506
+  ℹ │   └── testing_status 0.940506
+  ℹ │       ├── passed_tests 1.0
+  ℹ │       ├── test_builds 0.999327
+  ℹ │       └── test_coverage 0.8175
+  ℹ └── maintainability: 0.762885
+  ℹ     └── modifiability 0.762885
+  ℹ         ├── non_complex_file_density 0.579778
+  ℹ         ├── commented_file_density 0.053421
+  ℹ         ├── duplication_absense 1.0
+  ℹ         └── technical_debt_ratio 0.994474
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  
+  
+  ╭──────────────────────────────────────────────────────── Done ────────────────────────────────────────────────────────╮
+  │                                                                                                                      │
+  │  > See the publications for more information:                                                                        │
+  │  https://dl.acm.org/doi/10.1145/3239235.3267438                                                                      │
+  │  https://dl.acm.org/doi/10.1145/3422392.3422450                                                                      │
+  │                                                                                                                      │
+  │                                                                                                                      │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  
+  '''
+# ---

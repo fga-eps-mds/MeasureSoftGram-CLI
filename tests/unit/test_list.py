@@ -10,6 +10,12 @@ from tests.unit.cli_output import normalize_cli_output
 
 import pytest
 
+
+@pytest.fixture(autouse=True)
+def _portuguese(monkeypatch):
+    monkeypatch.setenv("MSGRAM_LANG", "pt_BR")
+
+
 INIT_ARGS = {"config_path": ".testmsgram"}
 
 
@@ -47,10 +53,12 @@ def test_cmd_list():
     sys.stdout = sys.__stdout__
 
     output = normalize_cli_output(captured_output.getvalue())
+    assert "Para definir os pesos por comparação, use: msgram weights" in output
     assert (
-        "Para editar o arquivo de configuração utilize em seu terminal o seguinte comando:"
+        "Para definir os pesos de forma manual, use: `vim .msgram/msgram.json`"
         in output
     )
+    assert "Para editar o arquivo de configuração" not in output
 
 
 def test_cmd_list_if_path_not_exists():
@@ -64,3 +72,30 @@ def test_cmd_list_if_path_not_exists():
 
     output = normalize_cli_output(captured_output.getvalue())
     assert "O arquivo de configuração não foi encontrado." in output
+
+
+def test_print_json_tree_technical_debt_ratio():
+    file = open("tests/unit/data/newmsgram.json")
+    data = json.load(file)
+
+    maintainability = next(
+        characteristic
+        for characteristic in data.get("characteristics", [])
+        if characteristic.get("key") == "maintainability"
+    )
+    maintainability["subcharacteristics"][0]["measures"].append(
+        {
+            "key": "technical_debt_ratio",
+            "weight": 25,
+            "min_threshold": 0,
+            "max_threshold": 20,
+        }
+    )
+
+    result = normalize_cli_output(print_json_tree(maintainability))
+
+    assert (
+        "│ │ │ technical_debt_ratio │ │ │ Peso: 25% │ │ │ Métrica(s): "
+        "│ │ │ └─sqale_debt_ratio │ │ │ │ Valores de referência: Min = 0 e Max = 20"
+        in result
+    )

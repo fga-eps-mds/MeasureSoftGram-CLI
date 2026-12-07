@@ -1,3 +1,4 @@
+from importlib import resources
 import logging
 import sys
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 from src.cli.commands.cmd_init import command_init
 from src.cli.commands.cmd_extract import command_extract
 from src.cli.commands.cmd_calculate import command_calculate
+from src.cli.i18n import _
 from src.cli.utils import (
     clear_console,
     print_error,
@@ -16,28 +18,40 @@ from src.cli.utils import (
 
 logger = logging.getLogger("msgram")
 
-# Directory name of the embedded sample dataset shipped with the repository.
+# Directory name of the embedded sample dataset shipped with the package/repository.
+PACKAGE_RESOURCES = "src.cli.resources"
+DEMO_DATA_DIRNAME = "demo_data"
 EXAMPLES_DIRNAME = "examples"
 RAW_DATA_DIRNAME = "analytics-raw-data"
 DEFAULT_DEMO_OUTPUT = Path.cwd() / "msgram-demo"
 
 
+def _candidate_raw_data_dirs() -> list[Path]:
+    packaged_dir = Path(
+        str(resources.files(PACKAGE_RESOURCES).joinpath(DEMO_DATA_DIRNAME))
+    )
+    repo_dirs = [
+        parent / EXAMPLES_DIRNAME / RAW_DATA_DIRNAME
+        for parent in Path(__file__).resolve().parents
+    ]
+    return [packaged_dir, *repo_dirs]
+
+
 def find_raw_data_dir() -> Path:
     """Locate the embedded sample dataset.
 
-    The lookup is done relative to this module (not the current working
-    directory) so the demo keeps working when the CLI is installed and run
-    from outside the repository. We walk up the parents of this file looking
-    for `examples/analytics-raw-data`.
+    Checks the packaged resource (`src/cli/resources/demo_data`) first so
+    the demo works when the CLI is installed from PyPI/wheel, falling back
+    to `examples/analytics-raw-data` when running from a repository checkout.
     """
-    for parent in Path(__file__).resolve().parents:
-        candidate = parent / EXAMPLES_DIRNAME / RAW_DATA_DIRNAME
+    for candidate in _candidate_raw_data_dirs():
         if candidate.is_dir() and any(candidate.glob("*.json")):
             return candidate
 
     raise FileNotFoundError(
-        f"Could not find the embedded sample dataset '{EXAMPLES_DIRNAME}/"
-        f"{RAW_DATA_DIRNAME}' with a Sonar JSON file."
+        _(
+            "Could not find the embedded sample dataset '{path}' with a Sonar JSON file."
+        ).format(path=f"{EXAMPLES_DIRNAME}/{RAW_DATA_DIRNAME}")
     )
 
 
@@ -48,7 +62,9 @@ def command_demo(args):
 
     except Exception as e:
         logger.error(f"KeyError: args[{e}] - non-existent parameters")
-        print_error(f"KeyError: args[{e}] - non-existent parameters")
+        print_error(
+            _("KeyError: args[{error}] - non-existent parameters").format(error=e)
+        )
         sys.exit(1)
 
     output_path = Path(output_path).absolute()
@@ -60,20 +76,23 @@ def command_demo(args):
         sys.exit(1)
 
     clear_console()
-    print_rule("MSGram demo", "Running an end-to-end pipeline on a sample dataset:")
-    print_info(f"> Working directory: {output_path}")
-    print_info(f"> Sample dataset:    {raw_data_path}")
+    print_rule("MSGram demo", _("Running an end-to-end pipeline on a sample dataset:"))
+    print_info(_("> Working directory: {path}").format(path=output_path))
+    print_info(_("> Sample dataset:    {path}").format(path=raw_data_path))
 
     output_path.mkdir(parents=True, exist_ok=True)
 
-    # Remove a previous config so `init` never prompts for a replacement,
-    # keeping the demo fully non-interactive when re-run.
+    # Step 1: init - generate msgram.json from the default pre config only when
+    # it does not exist yet. An existing (possibly edited) config is reused, so
+    # re-running the demo reflects the user's changes and never prompts.
     config_file = output_path / "msgram.json"
     if config_file.exists():
-        config_file.unlink()
+        print_info(_("> Using existing config file: {path}").format(path=config_file))
+    else:
+        command_init({"config_path": output_path})
 
-    # Step 1: init - generate msgram.json from the default pre config.
-    command_init({"config_path": output_path})
+    # The sample dataset only has SonarQube metrics: calculate warns about the
+    # configured measures that need GitHub data.
 
     # Step 2: extract - read the embedded Sonar JSON into a .metrics file.
     command_extract(
@@ -95,14 +114,16 @@ def command_demo(args):
     result_name = "calc_msgram.json" if output_format == "json" else "calc_msgram.csv"
     result_file = output_path / result_name
 
-    print_success("\nDemo finished successfully!")
+    print_success(_("\nDemo finished successfully!"))
     print_panel(
-        title="Demo done",
-        menssage=(
+        title=_("Demo done"),
+        menssage=_(
             "> The end-to-end pipeline (init -> extract -> calculate) ran on the "
             "embedded sample dataset.\n"
-            f"> Config file:  {config_file}\n"
-            f"> Result file:  {result_file}\n"
+            "> Config file:  {config_file}\n"
+            "> Result file:  {result_file}\n"
+            "> Edit the config file and re-run the demo to see the effect of your "
+            "changes (delete it to go back to the default configuration).\n"
             "> Inspect the result or re-run with your own data following the README."
-        ),
+        ).format(config_file=config_file, result_file=result_file),
     )

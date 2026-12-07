@@ -3,6 +3,7 @@ import os
 import shutil
 import sys
 import tempfile
+from contextlib import nullcontext
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -36,6 +37,7 @@ def test_show_tree(capfd):
             {"key": "non_complex_file_density", "value": 0.44347274991556906},
             {"key": "commented_file_density", "value": 0.04318181818181818},
             {"key": "duplication_absence", "value": 1.0},
+            {"key": "technical_debt_ratio", "value": 0.59625},
             {"key": "team_throughput", "value": 0.6969696969696971},
             {"key": "ci_feedback_time", "value": 0.06117908787541713},
         ],
@@ -67,7 +69,8 @@ def test_show_tree(capfd):
         "├── maintainability: 0.6415437113263573\n"
         "│   └── modifiability 0.6415437113263573\n"
         "│       ├── non_complex_file_density 0.44347274991556906\n"
-        "│       └── commented_file_density 0.04318181818181818\n"
+        "│       ├── commented_file_density 0.04318181818181818\n"
+        "│       └── technical_debt_ratio 0.59625\n"
         "└── functional_suitability: 0.6969696969696971\n"
         "    └── functional_completeness 0.6969696969696971\n"
         "        └── team_throughput 0.6969696969696971"
@@ -128,11 +131,14 @@ def test_calculate_file(output_format, multiple_files):
         "config_path": Path(config_dirpath),
         "extracted_path": Path(extract_dirpath + (f"/{extracted_file_name}")),
     }
-    if not multiple_files:
-        calculate_patch = patch("builtins.input", return_value=output_format)
-        calculate_patch.start()
 
-    command_calculate(args)
+    input_patch = (
+        nullcontext()
+        if multiple_files
+        else patch("builtins.input", return_value=output_format)
+    )
+    with input_patch:
+        command_calculate(args)
 
     if multiple_files is False:
         assert len(os.listdir(config_dirpath)) == 1
@@ -209,6 +215,58 @@ def test_calculate_sonar():
     assert pytest.approx(tsqmi_result.get("value")) == tsqmi_expected.get("value")
 
 
+def test_calculate_sonar_with_technical_debt_ratio():
+    file_name = "fga-eps-mds-2023-2-MeasureSoftGram-Service-12-11-2023-02-57-52-develop-extracted.metrics"
+    json_data = open_json_file(Path(f"tests/unit/data/{file_name}"))
+    file_paths = list(json_data.keys())[1:5]
+    for file_path, value in zip(file_paths, ["0.0", "8.3", "4.0", "32.5"]):
+        json_data[file_path].append({"metric": "sqale_debt_ratio", "value": value})
+
+    calculated_result = calculate_all(json_data, file_name, pre_config)
+
+    measures = {m["key"]: m["value"] for m in calculated_result.get("measures")}
+    subcharacteristics = {
+        sc["key"]: sc["value"] for sc in calculated_result.get("subcharacteristics")
+    }
+    characteristics = {
+        c["key"]: c["value"] for c in calculated_result.get("characteristics")
+    }
+
+    assert pytest.approx(measures["technical_debt_ratio"]) == 0.59625
+    assert pytest.approx(subcharacteristics["modifiability"]) == 0.6045157566717644
+    assert pytest.approx(characteristics["maintainability"]) == 0.6045157566717644
+    # Pesos da pré-configuração sem performance_efficiency: 34/33/33.
+    assert (
+        pytest.approx(calculated_result.get("tsqmi")[0].get("value"))
+        == 0.7922025700470549
+    )
+
+
+@patch("src.cli.resources.measure.print_warn")
+def test_calculate_sonar_without_technical_debt_ratio(mock_print_warn):
+    file_name = "fga-eps-mds-2023-2-MeasureSoftGram-Service-12-11-2023-02-57-52-develop-extracted.metrics"
+    json_data = open_json_file(Path(f"tests/unit/data/{file_name}"))
+
+    calculated_result = calculate_all(json_data, file_name, pre_config)
+
+    measures = {m["key"]: m["value"] for m in calculated_result.get("measures")}
+    subcharacteristics = {
+        sc["key"]: sc["value"] for sc in calculated_result.get("subcharacteristics")
+    }
+
+    assert "technical_debt_ratio" not in measures
+    assert pytest.approx(subcharacteristics["modifiability"]) == 0.6072460066446832
+    # Pesos da pré-configuração sem performance_efficiency: 34/33/33.
+    assert (
+        pytest.approx(calculated_result.get("tsqmi")[0].get("value"))
+        == 0.7932148195515184
+    )
+    mock_print_warn.assert_called_once_with(
+        "Measure 'technical_debt_ratio' could not be calculated. "
+        "Missing metrics: sqale_debt_ratio"
+    )
+
+
 def test_calculate_github():
     file_name = "github_fga-eps-mds-2024.1-MeasureSoftGram-DOC-28-07-2024-00-00-22-extracted.metrics"
     json_data = open_json_file(Path(f"tests/unit/data/{file_name}"))
@@ -222,17 +280,17 @@ def test_calculate_github():
         "version": [{"key": "version", "value": "28-07-2024-00-00"}],
         "measures": [
             {"key": "team_throughput", "value": 0.0},
-            {"key": "ci_feedback_time", "value": 0.03225806451612903},
+            {"key": "ci_feedback_time", "value": 0.967741935483871},
         ],
         "subcharacteristics": [
-            {"key": "maturity", "value": 0.03225806451612903},
+            {"key": "maturity", "value": 0.967741935483871},
             {"key": "functional_completeness", "value": 0.0},
         ],
         "characteristics": [
-            {"key": "reliability", "value": 0.03225806451612903},
+            {"key": "reliability", "value": 0.967741935483871},
             {"key": "functional_suitability", "value": 0.0},
         ],
-        "tsqmi": [{"key": "tsqmi", "value": 0.023147764246074717}],
+        "tsqmi": [{"key": "tsqmi", "value": 0.6944329273822416}],
     }
 
     assert calculated_result.get("repository") == calculate_expected.get("repository")
@@ -337,9 +395,11 @@ def test_calculate_invalid_extracted_file():
         "extracted_path": Path(extract_dirpath + f"/{extracted_file_name}"),
     }
 
-    command_calculate(args)
+    with pytest.raises(SystemExit) as excinfo:
+        command_calculate(args)
 
     sys.stdout = sys.__stdout__
+    assert excinfo.value.code == 1
     output = normalize_cli_output(captured_output.getvalue())
     assert "Error calculating" in output
     assert Path(extract_dirpath).name in output
@@ -463,7 +523,10 @@ def test_calculate_metrics_directory_empty():
         "extracted_path": Path(extract_dirpath),  # Empty directory
     }
 
-    command_calculate(args)
+    with pytest.raises(SystemExit) as excinfo:
+        command_calculate(args)
+
+    assert excinfo.value.code == 1
 
     # calc_msgram.json shouldn't be created since there's no data
     output_path = Path(f"{config_dirpath}/calc_msgram.json")

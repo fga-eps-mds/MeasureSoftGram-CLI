@@ -15,6 +15,7 @@ from rich.text import Text
 from rich.theme import Theme
 
 from src.cli.exceptions import exceptions
+from src.cli.i18n import _
 
 logger = logging.getLogger("msgram")
 console = Console(highlight=False, soft_wrap=False)
@@ -186,6 +187,10 @@ def ask_confirm(prompt: str) -> bool:
     console.push_theme(_prompt_theme())
     try:
         return Confirm.ask(prompt_text, console=console)
+    except EOFError:
+        # sem terminal (stdin fechado, CI, pipe): responde "não", que preserva o arquivo existente
+        console.line()
+        return False
     finally:
         console.pop_theme()
 
@@ -197,7 +202,7 @@ def print_help(help_text: str):
         stripped = line.strip()
         style = _style("main")
 
-        if stripped.startswith("usage:"):
+        if stripped.startswith(_("usage: ").strip()):
             in_usage = True
             style = _bold_style("accent")
         elif in_usage:
@@ -315,12 +320,13 @@ def print_rule(title: str = "", text: str = "", style: str = ""):
     console.line()
 
 
-def print_panel(menssage: str, title: str = "Next steps"):
+def print_panel(menssage: str, title: str = ""):
+    panel_title = title or _("Next steps")
     console.line(2)
     console.print(
         Panel(
             menssage,
-            title=title,
+            title=panel_title,
             title_align="center",
             style=_style("main"),
             border_style=_style("accent"),
@@ -351,7 +357,7 @@ def print_diff_table(the_dict: dict, table_name: str = "", field: str = ""):
     )
 
     table.add_column(
-        "Planned",
+        _("Planned"),
         no_wrap=False,
         overflow="fold",
         header_style=_bold_style("accent"),
@@ -359,7 +365,7 @@ def print_diff_table(the_dict: dict, table_name: str = "", field: str = ""):
     )
 
     table.add_column(
-        "Developed",
+        _("Developed"),
         no_wrap=False,
         overflow="fold",
         header_style=_bold_style("accent"),
@@ -367,7 +373,7 @@ def print_diff_table(the_dict: dict, table_name: str = "", field: str = ""):
     )
 
     table.add_column(
-        "Diff",
+        _("Diff"),
         no_wrap=False,
         overflow="fold",
         header_style=_bold_style("accent"),
@@ -400,16 +406,20 @@ def validate_json_values(file, file_path):
         try:
             if value > 1 or value < 0:
                 raise exceptions.MeasureSoftGramCLIException(
-                    f"The values informed in the .json file {file_path} must be between 0 and 1.\n"
+                    _(
+                        "The values informed in the .json file {path} must be between 0 and 1.\n"
+                    ).format(path=file_path)
                 )
         except exceptions.MeasureSoftGramCLIException as e:
-            print_error(f"Failed to decode the JSON file: {e}\n")
+            print_error(_("Failed to decode the JSON file: {error}\n").format(error=e))
             print_rule()
             exit(1)
         except TypeError:
             print_error(
-                f"Failed to decode the JSON file: The values informed in the .json"
-                f"file {file_path} must be between 0 and 1.\n"
+                _(
+                    "Failed to decode the JSON file: The values informed in the .json "
+                    "file {path} must be between 0 and 1.\n"
+                ).format(path=file_path)
             )
             print_rule()
             exit(1)
